@@ -443,22 +443,16 @@ header p{margin:4px 0 0;color:var(--mute);font-size:14px;max-width:560px;line-he
 .demo-l{font-size:10.5px;font-weight:800;letter-spacing:1px;color:#9FB0D8;text-transform:uppercase;margin-right:auto}
 .dt{height:28px;padding:0 12px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#DCE4F5;font-size:12px;font-weight:700}
 .dt[aria-selected="true"]{background:#fff;color:#1F2A4D;border-color:#fff}
+
+/* standalone mobile site: no device frame, no demo panel */
+html,body{height:100%;background:#fff}
+.stage{display:block!important;max-width:520px!important;margin:0 auto!important;padding:0!important}
+.phone{width:100%!important;max-width:520px;height:100vh!important;height:100dvh!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0 auto}
+@media (min-width:521px){.phone{box-shadow:0 0 0 1px #E8EEEC!important}}
 </style>
 </head>
 <body>
 <section class="stage">
-  <div class="copy">
-    <div class="chips" role="tablist" aria-label="Screens" style="margin-top:22px">
-      <button class="chip" role="tab" data-go="B">Home</button>
-    </div>
-    <div class="chips" aria-label="Seller state" style="margin-top:10px">
-      <button class="chip st" data-state="none">No products yet</button>
-      <button class="chip st" data-state="has">Has products</button>
-    </div>
-    <div class="chips" style="margin-top:10px">
-      <button class="chip" id="pushBtn">▶ Play the push that brings him back</button>
-    </div>
-  </div>
   <div class="phone" id="phone"><div class="screen" id="scr"></div><div class="push" id="push" role="button" aria-label="Open notification"><div class="ap">IM</div><div><small>IndiaMART · now</small><b>620 buyers asked for Concrete Mixers in November</b><p>48 are in Lucknow. You also have 2 new enquiries.</p></div></div><div class="toast" id="toast" role="status"></div></div>
 </section>
 

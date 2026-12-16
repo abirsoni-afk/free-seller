@@ -719,6 +719,19 @@ html,body{height:100%;background:#fff}
 .obp-row{padding-top:10px;border-top:1px solid #EEF2F1}
 .obp-row b{font-size:14.5px}
 .obp-note{margin-top:5px}
+
+/* audit fixes */
+.ob-img{padding:0;position:relative;font:inherit}
+.ob-pen{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:13px;background:rgba(255,255,255,.92);color:#5B6770;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.ob-cta{flex:none;background:#fff;padding:10px 14px 14px;border-top:1px solid #E6ECEA;box-shadow:0 -4px 14px rgba(16,40,35,.05)}
+.ob-go{margin:0!important}
+.ob-go.off{background:#C9CDE4;color:#fff}
+.ob-body{padding-bottom:70px!important}
+.ob-help{bottom:86px!important}
+
+.ob-img>span:not(.ob-pen){font-size:12px}
+.ob-img .ob-pen svg{width:13px!important;height:13px!important}
+.ob-go.off{background:#E9EAF4!important;color:#5A5E92!important}
 </style>
 </head>
 <body>
@@ -902,7 +915,7 @@ const demoStrip=()=>`<div class="demo-tg" role="tablist" aria-label="Demo view">
 function obCard(n,saved,img,val,ph,recs){return `<div class="ob-pc${saved?' saved':''}" data-ob="${n}">
   <div class="ob-ph"><span class="ob-n">${saved?'✓':n}</span><b>Product ${n} <i>*</i></b>${saved?'<span class="ob-sv">✓ Saved</span>':''}</div>
   <div class="ob-row">
-    <div class="ob-img${img?' has':''}">${img?`<img src="${img}" alt="">`:`${ic('camera',30)}<span>Add Photo</span>`}</div>
+    <button class="ob-img${img?' has':''}" data-obphoto aria-label="${img?'Change photo':'Add photo'}">${img?`<img src="${img}" alt=""><span class="ob-pen">${ic('pencil',14)}</span>`:`${ic('camera',30)}<span>Add Photo</span>`}</button>
     <div class="ob-f"><label>PRODUCT NAME <i>*</i></label><input class="ob-in" data-obin="${n}" value="${val}" placeholder="${ph}" aria-label="Product ${n} name"></div>
   </div>
   ${recs?`<div class="ob-rl">RECOMMENDED PRODUCTS</div><div class="ob-chips">${recs.map(r=>`<button class="ob-chip" data-rec="${n}|${r}">+ ${r}</button>`).join('')}</div>`:''}
@@ -919,11 +932,10 @@ const obPage=()=>`<div class="ob-bar"><span style="display:flex">${ic('menu',24)
   <div class="obt" id="eduTrack" role="list">
     ${[['search','Use the common name','<b>Concrete Mixer</b>, not CM-10 Model'],['camera','Upload a photo of your product','<b>The actual machine</b>, not your logo'],['rupee','Add a starting price','<b>Show your price</b>, not "Price on request"']].map(([i,h,t])=>`<div class="obt-s" role="listitem"><span class="obt-ic">${IC3D[i]}</span><div><b class="obt-h">${h}</b><span class="obt-x">${t}</span></div></div>`).join('')}
   </div>
-  ${obCard(1,0,'','','Safety Gloves',['Leather Safety Shoes','Industrial Rack'])}
-  ${obCard(2,1,OB_BOXES,'safety shoes','',null)}
-  ${obCard(3,1,OB_RACK,'storage rack','',null)}
-  <button class="ob-go" id="obGo">Save &amp; Continue</button>
-</div></div><button class="ob-help" data-sheet="H" aria-label="Need help with listing?">${ic('headset',16)}Need help?</button>`;
+  ${obCard(1,0,'','','e.g. Material Lift Machine',['Material Lift Machine','Concrete Vibrator'])}
+  ${obCard(2,1,PHOTO,'Concrete Mixer Machine','',null)}
+  ${obCard(3,1,PHOTO_H,'Hydraulic Concrete Mixer','',null)}
+</div></div><div class="ob-cta"><button class="ob-go" id="obGo">Save &amp; Continue</button></div><button class="ob-help" data-sheet="H" aria-label="Need help with listing?">${ic('headset',16)}Need help?</button>`;
 const startHome=()=>`
   <div class="pro cityp">
     <div class="cp-row"><b class="pro-n">23</b><span class="cp-l">buyer calls for sellers in Lucknow last month</span></div>
@@ -1039,9 +1051,10 @@ function openSheet(k){document.querySelectorAll('#phone .scrim').forEach(n=>n.re
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(window.__t);window.__t=setTimeout(()=>t.classList.remove('on'),2200);}
 function setBeat(n){beat=n;hasProducts=BEATS[n].state==='has';renderBeat();show(BEATS[n].screen);}
 document.addEventListener('change',e=>{if(e.target.id==='hsType'){const i=document.getElementById('hsIn');i.placeholder='Search '+e.target.value;i.setAttribute('aria-label','Search '+e.target.value);}});
-function obHero(){const sub=document.getElementById('obSub');if(!sub)return;const n=[...document.querySelectorAll('.ob-in')].filter(i=>i.value.trim()).length;sub.textContent=n>=3?'All 3 products added':`Rakesh, add ${3-n} more product${3-n>1?'s':''}`;document.getElementById('obCnt').textContent=Math.min(n,3)+'/3';document.getElementById('obFill').style.width=(Math.min(n,3)/3*100)+'%';document.getElementById('obNode3').classList.toggle('cur',n>=3);}
+function obHero(){const sub=document.getElementById('obSub');if(!sub)return;const n=document.querySelectorAll('.ob-pc.saved').length;const g=document.getElementById('obGo');if(g){g.classList.toggle('off',n<3);g.textContent=n>=3?'Save & Continue':`Add ${3-n} more to continue`;}sub.textContent=n>=3?'All 3 products added':`Rakesh, add ${3-n} more product${3-n>1?'s':''}`;document.getElementById('obCnt').textContent=Math.min(n,3)+'/3';document.getElementById('obFill').style.width=(Math.min(n,3)/3*100)+'%';document.getElementById('obNode3').classList.toggle('cur',n>=3);}
 function obMark(n){const c=document.querySelector('.ob-pc[data-ob="'+n+'"]');const v=document.querySelector('[data-obin="'+n+'"]').value.trim();if(!c)return;c.classList.toggle('saved',!!v);const nb=c.querySelector('.ob-n');nb.textContent=v?'✓':n;let sv=c.querySelector('.ob-sv');if(v&&!sv){sv=document.createElement('span');sv.className='ob-sv';sv.textContent='✓ Saved';c.querySelector('.ob-ph').appendChild(sv);}if(!v&&sv)sv.remove();obHero();}
-document.addEventListener('input',e=>{const i=e.target.closest('[data-obin]');if(i)obMark(i.dataset.obin);});
+document.addEventListener('change',e=>{const i=e.target.closest('[data-obin]');if(i)obMark(i.dataset.obin);});
+document.addEventListener('keydown',e=>{const i=e.target.closest&&e.target.closest('[data-obin]');if(i&&e.key==='Enter'){i.blur();}});
 document.addEventListener('click',e=>{
   if(e.target.closest('#pushBtn')){hasProducts=true;show('B');const p=$('push');p.classList.remove('on');setTimeout(()=>p.classList.add('on'),60);clearTimeout(window.__p);window.__p=setTimeout(()=>p.classList.remove('on'),5000);return;}
   if(e.target.closest('#push')){$('push').classList.remove('on');setBeat(1);return;}
@@ -1061,7 +1074,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#cbReq')){toast('Callback requested. Our team will call you back (prototype).');return;}
   if(e.target.closest('.hs-mic')){toast('Voice search opens here (prototype).');return;}
   const rc=e.target.closest('[data-rec]');if(rc){const [n,v]=rc.dataset.rec.split('|');const i=document.querySelector('[data-obin="'+n+'"]');i.value=v;obMark(n);return;}
-  if(e.target.closest('#obGo')){const vals=[...document.querySelectorAll('.ob-in')].map(i=>i.value.trim());if(vals.every(Boolean)){hasProducts=true;toast('3 products saved. Welcome to your seller dashboard.');show('B');}else{toast('Add 3 product names to continue.');}return;}
+  if(e.target.closest('[data-obphoto]')){toast('Opens camera or gallery');return;}
+  if(e.target.closest('#obGo')){if(document.querySelectorAll('.ob-pc.saved').length>=3){hasProducts=true;toast('3 products saved. Welcome to your seller dashboard.');show('B');}else{const f=document.querySelector('.ob-pc:not(.saved) .ob-in');if(f){f.focus();f.scrollIntoView({block:'center',behavior:'smooth'});}toast('Add a product name to continue.');}return;}
   const mg=e.target.closest('[data-msg]');if(mg){show('E');return;}
   const sh=e.target.closest('[data-sheet]');if(sh){openSheet(sh.dataset.sheet);return;}
   if(e.target.closest('[data-open-buyer]')){openSheet('C');return;}

@@ -559,6 +559,8 @@ html,body{height:100%;background:#fff}
 
 .ph{display:flex;align-items:center;justify-content:center;background:#fff}
 .ph p{margin:0;font-size:16px;font-weight:600;color:var(--mute);text-align:center;padding:0 24px}
+
+.gs-call{flex:none;height:38px;padding:0 14px;border:0;border-radius:8px;background:var(--t1);color:#fff;font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:6px}
 </style>
 </head>
 <body>
@@ -709,7 +711,7 @@ const startSteps=()=>`
     ${[['1','Product name','The words buyers search for'],['2','A clear photo','Listings with photos get more calls'],['3','Price per unit','Buyers shortlist sellers with prices']].map(([n,t,d])=>`<button class="gs-row" data-go="M"><span class="gs-n">${n}</span><span class="gs-t"><b>${t}</b><span>${d}</span></span><span class="gs-go">›</span></button>`).join('')}
     <button class="gs-multi" data-go="M">Add several products at once ›</button>
   </div>
-  <div class="gs-help"><span><b>Need help listing?</b><span>We'll add them with you on a call</span></span><button class="mcall" data-sheet="H" aria-label="Call us">${ic('phone',17)}</button></div>`;
+  <div class="gs-help"><span><b>Need help listing?</b><span>We'll add them with you on a call</span></span><button class="gs-call" data-sheet="H">${ic('phone',15)}Call now</button></div>`;
 const startCard=()=>`<button class="btn-solid" data-go="M" style="margin-bottom:14px">+ Add your first product</button>${startSteps()}`;
 
 const SELLER_MSGS=[['Ramesh Sharma','Sharma Builders, Kanpur','Need 1 mixer with hopper. Price?','15-Dec',1],['Anil Gupta','Gupta Infra, Delhi','Rate for hydraulic mixer, 2 units','14-Dec',1],['Rajeev Kumar','RK Constructions, Lucknow','Thanks, will confirm by Monday','11-Dec',0],['Pooja Verma','Verma Infratech, Kanpur','Do you deliver to Kanpur?','08-Dec',0]];
@@ -755,7 +757,7 @@ const startHome=()=>`
     </div>
   </div>
   <div class="ins-dots edu-dots" id="eduDots"><i class="on"></i><i></i><i></i><i></i></div>
-  <div class="gs-help"><span><b>Need help with listing?</b></span><button class="mcall" data-sheet="H" aria-label="Call us">${ic('phone',17)}</button></div>
+  <div class="gs-help"><span><b>Need help with listing?</b></span><button class="gs-call" data-sheet="H">${ic('phone',15)}Call now</button></div>
   ${buySection(true)}`;
 
 const T={

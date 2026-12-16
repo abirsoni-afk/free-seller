@@ -706,6 +706,19 @@ html,body{height:100%;background:#fff}
 .obp-note{font-size:12px;letter-spacing:-.1px}.obp-note span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 @media (max-width:389px){.obp-note span{white-space:normal}.obp-note{align-items:flex-start}.obp-note svg{margin-top:2px}}
+
+.obs2{margin:10px 0 12px!important}
+.obs2 .ob-node{width:64px;gap:4px}
+.obs2 .ob-node span{width:28px;height:28px;font-size:13px}
+.obs2 .ob-node em{font-size:10.5px;letter-spacing:.6px}
+.obs2 .ob-ln{margin-top:13px}
+.obs-ln{position:relative;overflow:hidden;border-radius:1px}
+.obs-ln b{position:absolute;left:0;top:0;bottom:0;width:0;background:#4AA597;transition:width .3s}
+.ob-st-top{font-size:11.5px!important;letter-spacing:.6px!important}
+.ob-st-top .ob-st-r{font-size:12px!important}
+.obp-row{padding-top:10px;border-top:1px solid #EEF2F1}
+.obp-row b{font-size:14.5px}
+.obp-note{margin-top:5px}
 </style>
 </head>
 <body>
@@ -896,8 +909,9 @@ function obCard(n,saved,img,val,ph,recs){return `<div class="ob-pc${saved?' save
 </div>`;}
 const obPage=()=>`<div class="ob-bar"><span style="display:flex">${ic('menu',24)}</span><h3>Sell on IndiaMART</h3><span style="width:24px"></span></div>${demoStrip()}
 <div class="ob-top">
+    <div class="ob-st-top"><span>SELLER REGISTRATION</span><span class="ob-st-r">Step 2 of 2</span></div>
+    <div class="ob-st obs2"><div class="ob-node done"><span>✓</span><em>BUSINESS</em></div><i class="ob-ln done"></i><div class="ob-node cur" id="obNode2"><span>2</span><em>PRODUCTS</em></div><i class="ob-ln obs-ln"><b id="obFill"></b></i><div class="ob-node" id="obNode3"><span>3</span><em>DONE</em></div></div>
     <div class="obp-row"><b id="obSub"></b><span class="obp-c" id="obCnt"></span></div>
-    <div class="obp-bar"><i id="obFill"></i></div>
     <div class="obp-note">${ic('phone',13)}<span>Lucknow sellers with 3+ products got <b>23 buyer calls</b> last month</span></div>
   </div>
 <div class="body ob-body"><div class="ob-card">
@@ -1025,7 +1039,7 @@ function openSheet(k){document.querySelectorAll('#phone .scrim').forEach(n=>n.re
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(window.__t);window.__t=setTimeout(()=>t.classList.remove('on'),2200);}
 function setBeat(n){beat=n;hasProducts=BEATS[n].state==='has';renderBeat();show(BEATS[n].screen);}
 document.addEventListener('change',e=>{if(e.target.id==='hsType'){const i=document.getElementById('hsIn');i.placeholder='Search '+e.target.value;i.setAttribute('aria-label','Search '+e.target.value);}});
-function obHero(){const sub=document.getElementById('obSub');if(!sub)return;const n=[...document.querySelectorAll('.ob-in')].filter(i=>i.value.trim()).length;sub.textContent=n>=3?'All 3 products added':`Rakesh, add ${3-n} more product${3-n>1?'s':''}`;document.getElementById('obCnt').textContent=Math.min(n,3)+'/3';document.getElementById('obFill').style.width=(Math.min(n,3)/3*100)+'%';}
+function obHero(){const sub=document.getElementById('obSub');if(!sub)return;const n=[...document.querySelectorAll('.ob-in')].filter(i=>i.value.trim()).length;sub.textContent=n>=3?'All 3 products added':`Rakesh, add ${3-n} more product${3-n>1?'s':''}`;document.getElementById('obCnt').textContent=Math.min(n,3)+'/3';document.getElementById('obFill').style.width=(Math.min(n,3)/3*100)+'%';document.getElementById('obNode3').classList.toggle('cur',n>=3);}
 function obMark(n){const c=document.querySelector('.ob-pc[data-ob="'+n+'"]');const v=document.querySelector('[data-obin="'+n+'"]').value.trim();if(!c)return;c.classList.toggle('saved',!!v);const nb=c.querySelector('.ob-n');nb.textContent=v?'✓':n;let sv=c.querySelector('.ob-sv');if(v&&!sv){sv=document.createElement('span');sv.className='ob-sv';sv.textContent='✓ Saved';c.querySelector('.ob-ph').appendChild(sv);}if(!v&&sv)sv.remove();obHero();}
 document.addEventListener('input',e=>{const i=e.target.closest('[data-obin]');if(i)obMark(i.dataset.obin);});
 document.addEventListener('click',e=>{

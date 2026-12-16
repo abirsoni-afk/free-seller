@@ -511,6 +511,17 @@ html,body{height:100%;background:#fff}
 .rc-c{display:flex;align-items:center;gap:3px;font-size:11.5px;color:var(--mute);margin-top:1px}
 .rc-btn{margin-top:auto;height:34px;border-radius:17px;border:1.5px solid #2E3192;background:#fff;color:#2E3192;font-weight:700;font-size:12.5px}
 .rc-s{margin-bottom:2px}.rc-c{margin-bottom:10px}
+
+/* header search */
+.hsr{flex:none;background:var(--t2);padding:0 12px 12px}
+.hs{display:flex;height:44px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.hs-dd{position:relative;flex:none;display:flex;align-items:center;border-right:1px solid #E3E8E7}
+.hs-dd select{height:100%;border:0;outline:0;background:#F4F7F6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%230E7C66'/%3E%3C/svg%3E") no-repeat right 10px center;-webkit-appearance:none;appearance:none;padding:0 26px 0 12px;font:inherit;font-size:13.5px;font-weight:700;color:var(--t1)}
+.hs-f{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0 6px 0 10px;color:#8A949A}
+.hs-f input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:14.5px;color:var(--ink);background:transparent}
+.hs-f input::placeholder{color:#8A949A}
+.hs-f input::-webkit-search-cancel-button{display:none}
+.hs-mic{width:34px;height:34px;border:0;background:none;color:var(--t1);display:flex;align-items:center;justify-content:center;flex:none}
 </style>
 </head>
 <body>
@@ -520,6 +531,7 @@ html,body{height:100%;background:#fff}
 
 <script>
 const ICONS={
+ mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/>',
  x:'<path d="M18 6L6 18M6 6l12 12"/>',
  rupee:'<path d="M6 3h12M6 8h12M14 21L6 13h3a5 5 0 0 0 0-10"/>',
  diamond:'<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12"/>',
@@ -641,6 +653,10 @@ function prodRow(img,white,name,price,views,score,fix){return `<div class="prow2
     <div class="pr-tx"><b>${name}</b><span>${price}</span><span class="pr-v">${fix?`<em>${fix}</em>`:views}</span></div>
     <div class="pr-r">${ring(score)}<button class="ins-edit" data-go="M" aria-label="Edit ${name}">${ic('pencil',15)}</button></div>
   </div>`;}
+const searchRow=()=>`<div class="hsr"><div class="hs">
+  <label class="hs-dd"><select id="hsType" aria-label="Search in"><option value="BuyLeads" selected>BuyLeads</option><option value="Products">Products</option></select></label>
+  <div class="hs-f">${ic('search',17)}<input type="search" id="hsIn" placeholder="Search BuyLeads" aria-label="Search BuyLeads"><button class="hs-mic" aria-label="Search by voice">${ic('mic',18)}</button></div>
+</div></div>`;
 const startHome=()=>`
   <div class="pro cityp">
     <div class="cp-row"><b class="pro-n">23</b><span class="cp-l">buyer calls on average, for sellers in Lucknow last month</span></div>
@@ -665,7 +681,7 @@ const startHome=()=>`
   ${buySection(true)}`;
 
 const T={
-B:()=>`${bar('Hi Rakesh')}<div class="demo-tg" role="tablist" aria-label="Demo view"><span class="demo-l">Demo</span><button class="dt st" data-state="none" aria-selected="${!hasProducts}">0 products</button><button class="dt st" data-state="has" aria-selected="${hasProducts}">Has products</button></div><div class="body">${hasProducts?`
+B:()=>`${bar('Hi Rakesh')}${searchRow()}<div class="demo-tg" role="tablist" aria-label="Demo view"><span class="demo-l">Demo</span><button class="dt st" data-state="none" aria-selected="${!hasProducts}">0 products</button><button class="dt st" data-state="has" aria-selected="${hasProducts}">Has products</button></div><div class="body">${hasProducts?`
     <div class="ins">
       <div class="ins-track" id="insTrack">
         ${[[620,'▲ 18%','up','Concrete Mixer Machine','64 of them saw your listing',''],[340,'▲ 12%','up','Hydraulic Concrete Mixer','18 of them saw your listing','Add price to reach more'],[95,'▼ 4%','dn','Material Lift Machine','Not shown to them yet','Add a photo to show up']].map(([n,t,d,p,sh,act])=>`<div class="ins-s">
@@ -759,6 +775,7 @@ function applyPlan(){const m=$('pMDC'),t=$('pTS');if(!m)return;m.classList.toggl
 function openSheet(k){document.querySelectorAll('#phone .scrim').forEach(n=>n.remove());const w=document.createElement('div');w.innerHTML=typeof SHEETS[k]==='function'?SHEETS[k]():SHEETS[k];const node=w.firstElementChild;$('phone').appendChild(node);node.addEventListener('click',e=>{if(e.target===node||e.target.closest('[data-close]'))node.remove();});}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(window.__t);window.__t=setTimeout(()=>t.classList.remove('on'),2200);}
 function setBeat(n){beat=n;hasProducts=BEATS[n].state==='has';renderBeat();show(BEATS[n].screen);}
+document.addEventListener('change',e=>{if(e.target.id==='hsType'){const i=document.getElementById('hsIn');i.placeholder='Search '+e.target.value;i.setAttribute('aria-label','Search '+e.target.value);}});
 document.addEventListener('click',e=>{
   if(e.target.closest('#pushBtn')){hasProducts=true;show('B');const p=$('push');p.classList.remove('on');setTimeout(()=>p.classList.add('on'),60);clearTimeout(window.__p);window.__p=setTimeout(()=>p.classList.remove('on'),5000);return;}
   if(e.target.closest('#push')){$('push').classList.remove('on');setBeat(1);return;}
@@ -771,6 +788,7 @@ document.addEventListener('click',e=>{
   const q=e.target.closest('[data-quote]');if(q){toast('Asks verified sellers for the best price on '+q.dataset.quote+' (prototype).');return;}
   if(e.target.closest('#postReq')){toast('Posts your requirement. Verified sellers send quotes (prototype).');return;}
   if(e.target.id==='shareBtn'){toast('Opens a share card for WhatsApp (prototype).');return;}
+  if(e.target.closest('.hs-mic')){toast('Voice search opens here (prototype).');return;}
   const mg=e.target.closest('[data-msg]');if(mg){toast('Opens the chat with '+mg.dataset.msg+'. Replying is free.');return;}
   const sh=e.target.closest('[data-sheet]');if(sh){openSheet(sh.dataset.sheet);return;}
   if(e.target.closest('[data-open-buyer]')){openSheet('C');return;}

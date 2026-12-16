@@ -575,6 +575,11 @@ html,body{height:100%;background:#fff}
 /* lite buying extras on 0-product Home: one row each */
 .buy-lite .rgrid > .rc:nth-child(n+3){display:none}
 .buy-lite .sech{display:flex;justify-content:space-between;align-items:center}
+
+.hlp1{display:flex;align-items:center;gap:10px;background:linear-gradient(150deg,#ECF7F3,#F7FCFA);border:1px solid #D3ECE4;border-radius:14px;padding:10px 10px 10px 12px;margin-bottom:16px}
+.hlp1 .hlp-ic{width:34px;height:34px;border-radius:17px}
+.hlp1 b{flex:1;min-width:0;font-size:14.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hlp1 .hlp-b{flex:none;height:36px;padding:0 14px;font-size:13.5px}
 </style>
 </head>
 <body>
@@ -772,10 +777,7 @@ const startHome=()=>`
     </div>
   </div>
   <div class="ins-dots edu-dots" id="eduDots"><i class="on"></i><i></i><i></i><i></i></div>
-  <div class="hlp">
-    <div class="hlp-top"><span class="hlp-ic">${ic('headset',22)}</span><span class="hlp-t"><b>Need help with listing?</b><span>Free expert help · Mon–Sat, 10 am–7 pm</span></span></div>
-    <div class="hlp-btns"><button class="hlp-b sol" data-sheet="H">${ic('phone',15)}Call now</button><button class="hlp-b out" id="cbReq">Get a callback</button></div>
-  </div>
+  <div class="hlp1"><span class="hlp-ic">${ic('headset',18)}</span><b>Need help with listing?</b><button class="hlp-b sol" data-sheet="H">${ic('phone',14)}Call now</button></div>
   ${buySection(true)}`;
 
 const T={

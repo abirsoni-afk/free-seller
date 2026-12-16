@@ -785,6 +785,28 @@ html,body{height:100%;background:#fff}
 @media (max-width:379px){.bl-bh{flex-wrap:wrap}.bl-ver{gap:5px 9px;font-size:12.5px}}
 
 .bl-ver{gap:6px 9px!important;font-size:12.5px!important;letter-spacing:-.1px}
+
+/* MDC plan popup — replica */
+.mdcp-scrim{display:flex;align-items:flex-end}
+.mdcp{width:100%;background:#fff;border-radius:18px 18px 0 0;overflow:hidden;animation:mdcpUp .22s ease-out}
+@keyframes mdcpUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.mdcp-hd{background:#3F8F6A;color:#fff;padding:14px 16px 16px;text-align:center}
+.mdcp-top{display:flex;align-items:flex-start;gap:10px;text-align:left}
+.mdcp-ic{flex:none;width:36px;height:36px;border-radius:18px;background:#fff;color:#3F8F6A;display:flex;align-items:center;justify-content:center}
+.mdcp-top p{flex:1;margin:0;font-size:14px;line-height:1.4;color:#EAF5EF}
+.mdcp-top s{opacity:.85}.mdcp-top b{color:#fff}
+.mdcp-x{flex:none;background:none;border:0;color:#fff;padding:2px;display:flex}
+.mdcp-pl{margin-top:14px;font-size:15px;color:#EAF5EF}
+.mdcp-pr{font-size:30px;font-weight:700;margin-top:2px;letter-spacing:-.3px}
+.mdcp-pm{font-size:13.5px;color:#EAF5EF;margin-top:4px}
+.mdcp-bd{padding:6px 16px 14px}
+.mdcp-tr{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;border-bottom:1px solid #E6EAE8;font-size:14px;color:#2B3236}
+.mdcp-tr span:last-child{flex:0 0 120px;display:flex;justify-content:center}
+.mdcp-th{font-weight:700;color:#1D2326}
+.mdcp-buy{width:100%;height:54px;margin-top:14px;border:0;border-radius:12px;background:#3F8F6A;color:#fff;font-size:17px;font-weight:700}
+.mdcp-ft{text-align:center;font-size:11.5px;color:#7A8489;margin:12px 0 6px}
+.mdcp-help{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:none;border:0;padding:10px 0 4px;color:#B5651D;font-size:15px;font-weight:600}
+.mdcp-help svg{color:#C0392B}
 </style>
 </head>
 <body>
@@ -1090,7 +1112,7 @@ E:()=>`${bar('Messages')}<div class="body ph"><p>Opens up BMC for free seller</p
 
 const SHEETS={
 H:`<div class="scrim"><div class="sheet"><button class="x" data-close aria-label="Close">×</button><div class="grab"></div><h3>We're here to help</h3><p style="font-size:14.5px;line-height:1.55;margin:4px 0 14px">Adding products, BuyLeads or plans, talk to our team in Hindi or English. No pressure to buy.</p><p class="muted" style="margin:-6px 0 12px">Mon–Sat · 10 am to 7 pm</p><a class="btn-solid" href="tel:9696969696" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">${ic('phone',18)}Call 9696969696</a><p class="muted" style="text-align:center;margin-top:8px">Opens your phone's dialer</p></div></div>`,
-C:()=>`<div class="scrim"><div class="sheet"><button class="x" data-close aria-label="Close">×</button><div class="grab"></div><h3>Get this buyer's number</h3><p class="muted" style="margin:0 0 12px">${window.__lsub||'2 concrete mixers · Jaipur · up to ₹6 lakh'}</p><div class="ppb" style="margin:0 0 12px"><div class="k">With MDC Pro</div><div class="big" style="font-size:40px">${D.perMDC}</div><div class="sub">per buyer · this one plus ${D.mdcLeads-1} more a month</div></div><button class="btn-solid" data-go="P">See the plan</button><button class="btn-line" data-sheet="H" style="margin-top:8px">Talk to us first</button><p class="muted" style="text-align:center;margin-top:8px">GST extra · includes 1 daily bonus lead</p></div></div>`
+C:()=>`<div class="scrim mdcp-scrim"><div class="mdcp" role="dialog" aria-label="MDC Yearly Plan"><div class="mdcp-hd"><div class="mdcp-top"><span class="mdcp-ic">${ic('users',20)}</span><p>Now get BuyLead at <s>₹399</s> <b>₹36</b> with our premium plan and maximise benefits</p><button class="mdcp-x" data-close aria-label="Close">${ic('x',22)}</button></div><div class="mdcp-pl">MDC Yearly Plan</div><div class="mdcp-pr">₹36 per BuyLead</div><div class="mdcp-pm">Price per Month ₹2,667</div></div><div class="mdcp-bd"><div class="mdcp-tr mdcp-th"><span>Key Features</span><span>MDC Yearly Plan</span></div><div class="mdcp-tr"><span>BuyLeads per Month</span><span><b>74*</b></span></div><div class="mdcp-tr"><span>Higher Listing on IndiaMART</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#2E7D5B" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><div class="mdcp-tr"><span>Business Enquiries by email &amp; calls</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#2E7D5B" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><div class="mdcp-tr"><span>Dedicated Account Manager</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#2E7D5B" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><div class="mdcp-tr"><span>Lead Management System</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#2E7D5B" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><button class="mdcp-buy" data-go="P" data-close>Buy Now</button><p class="mdcp-ft">GST will be charged extra · *Includes 1 Daily Bonus BuyLead</p><button class="mdcp-help" data-call="9696969696">${ic('phone',18)}Need help? Call 9696969696</button></div></div></div>`
 };
 
 const BEATS={

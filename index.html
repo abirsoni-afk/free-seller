@@ -544,6 +544,13 @@ html,body{height:100%;background:#fff}
 .rc-row .rc-b2,.rc-row .rc-b2.sol{flex:1 1 0!important;min-width:0;padding:0 2px!important}
 
 .rc-row .rc-b2,.rc-row .rc-b2.sol{flex:0 0 calc(50% - 2.5px)!important;width:calc(50% - 2.5px)}
+
+/* quiet app rating */
+.rate{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px 8px;margin-top:4px;border-top:1px solid #EEF2F1}
+.rate-t{font-size:13px;color:var(--mute)}
+.stars{display:flex;gap:6px}
+.star{width:36px;height:36px;border:0;background:none;color:#C5CDCB;display:flex;align-items:center;justify-content:center;padding:0}
+.star.on{color:#E9A23B}.star.on path{fill:#E9A23B}
 </style>
 </head>
 <body>
@@ -661,6 +668,10 @@ ${msgs?buyerMsgs():''}
       <div class="rc-s">${sel} verified sellers</div>
       <button class="rc-b2 out" data-quotes="${n}" style="margin-top:auto;width:100%">Get Quotes</button>
     </div>`).join('')}
+  </div>
+  <div class="rate">
+    <span class="rate-t">How's your experience with IndiaMART?</span>
+    <div class="stars" role="radiogroup" aria-label="Rate the app">${[1,2,3,4,5].map(n=>`<button class="star" data-star="${n}" role="radio" aria-checked="false" aria-label="${n} star${n>1?'s':''}"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>`).join('')}</div>
   </div>
 `;
 const startSteps=()=>`
@@ -823,6 +834,7 @@ document.addEventListener('click',e=>{
   if(e.target.id==='planCta'){toast('Checkout opens here. This prototype takes no payment.');return;}
   const cl=e.target.closest('[data-call]');if(cl){toast('Calls '+cl.dataset.call+' (prototype).');return;}
   if(e.target.id==='blwX'){const i=document.getElementById('blwIn');i.value='';i.focus();return;}
+  const rs=e.target.closest('[data-star]');if(rs){const n=+rs.dataset.star;document.querySelectorAll('.star').forEach(b=>{const on=+b.dataset.star<=n;b.classList.toggle('on',on);b.setAttribute('aria-checked',String(+b.dataset.star===n));});toast(n>=4?'Thanks! Opens Play Store to post your rating (prototype).':'Thanks. Tell us what to fix (prototype).');return;}
   const qs=e.target.closest('[data-quotes]');if(qs){toast('Collects quotes from verified '+qs.dataset.quotes+' sellers (prototype).');return;}
   const q=e.target.closest('[data-quote]');if(q){toast('Asks verified sellers for the best price on '+q.dataset.quote+' (prototype).');return;}
   if(e.target.closest('#postReq')){toast('Posts your requirement. Verified sellers send quotes (prototype).');return;}

@@ -883,7 +883,7 @@ const obPage=()=>`<div class="ob-bar"><span style="display:flex">${ic('menu',24)
 <div class="body ob-body"><div class="ob-card">
   <h2>Add Your Products</h2>
   <div class="obt" id="eduTrack" role="list">
-    ${[['search','Use the common name','<b>Concrete Mixer</b>, not CM-10 Model'],['camera','Upload a photo of your product','<b>The actual machine</b>, not your logo'],['rupee','Add a starting price','<b>₹1,85,000/unit</b>, not "on request"']].map(([i,h,t])=>`<div class="obt-s" role="listitem"><span class="obt-ic">${IC3D[i]}</span><div><b class="obt-h">${h}</b><span class="obt-x">${t}</span></div></div>`).join('')}
+    ${[['search','Use the common name','<b>Concrete Mixer</b>, not CM-10 Model'],['camera','Upload a photo of your product','<b>The actual machine</b>, not your logo'],['rupee','Add a starting price','<b>Show your price</b>, not "Price on request"']].map(([i,h,t])=>`<div class="obt-s" role="listitem"><span class="obt-ic">${IC3D[i]}</span><div><b class="obt-h">${h}</b><span class="obt-x">${t}</span></div></div>`).join('')}
   </div>
   ${obCard(1,0,'','','Safety Gloves',['Leather Safety Shoes','Industrial Rack'])}
   ${obCard(2,1,OB_BOXES,'safety shoes','',null)}

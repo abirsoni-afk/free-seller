@@ -481,6 +481,11 @@ html,body{height:100%;background:#fff}
 .pr-r .ring{width:40px;height:40px}.pr-r .ring svg{width:40px;height:40px}.pr-r .ring b{font-size:11px}
 .fab2{position:absolute;right:14px;bottom:86px;width:auto!important;padding:0 18px;height:48px;border-radius:24px;box-shadow:0 8px 18px rgba(14,124,102,.3)}
 .ppb{background:radial-gradient(120% 140% at 85% 20%,#1BB394 0%,#0C7A62 38%,#06463A 100%)!important}
+
+.blw-row{display:flex;align-items:center;gap:10px}
+.blw-lbl{font-size:16px;color:var(--navy);white-space:nowrap}
+.blw-row .blw-in{flex:1;min-width:0;margin-top:0}
+.blw-s{margin-top:8px!important}
 </style>
 </head>
 <body>
@@ -554,9 +559,8 @@ const buyerMsgs=()=>`  <div class="sech">Messages</div>
 const buySection=(msgs)=>`
   <div class="mode-sep"><span>Looking to buy?</span></div>
   <div class="blw">
-    <div class="blw-h"><b>Looking for</b></div>
+    <div class="blw-row"><b class="blw-lbl">Looking for</b><div class="blw-in">${ic('search',16)}<input type="text" id="blwIn" value="Diesel Engine" placeholder="a product" aria-label="What are you looking for?"><button class="blw-x" id="blwX" aria-label="Clear">×</button></div></div>
     <div class="blw-s">Get quotes from verified sellers</div>
-    <div class="blw-in">${ic('search',16)}<input type="text" id="blwIn" value="Diesel Engine" placeholder="What do you want to buy?" aria-label="What do you want to buy?"><button class="blw-x" id="blwX" aria-label="Clear">×</button></div>
     <button class="blw-btn" id="postReq">Get verified sellers</button>
   </div>
 ${msgs?buyerMsgs():''}

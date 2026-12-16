@@ -551,6 +551,11 @@ html,body{height:100%;background:#fff}
 .stars{display:flex;gap:6px}
 .star{width:36px;height:36px;border:0;background:none;color:#C5CDCB;display:flex;align-items:center;justify-content:center;padding:0}
 .star.on{color:#E9A23B}.star.on path{fill:#E9A23B}
+
+.see-more{width:100%;height:44px;margin:2px 0 10px;border:1px solid #DDE6E3;border-radius:12px;background:#fff;color:var(--t1);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.see-more svg{transition:transform .2s}
+.see-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.buy-more[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -560,6 +565,7 @@ html,body{height:100%;background:#fff}
 
 <script>
 const ICONS={
+ chev:'<path d="M6 9l6 6 6-6"/>',
  mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/>',
  x:'<path d="M18 6L6 18M6 6l12 12"/>',
  rupee:'<path d="M6 3h12M6 8h12M14 21L6 13h3a5 5 0 0 0 0-10"/>',
@@ -644,12 +650,11 @@ const buySection=(msgs)=>`
     <div class="og-row"><input type="number" inputmode="numeric" class="og-in" id="ogQty" placeholder="Enter Quantity" aria-label="Enter quantity"><select class="og-sel" aria-label="Unit"><option>Piece</option><option>Unit</option><option>Set</option><option>Kg</option><option>Tonne</option></select></div>
     <button class="og-btn" id="postReq"><span>Get Verified Sellers</span><span aria-hidden="true">→</span></button>
   </div>
-${msgs?buyerMsgs():''}
   <div class="sech">Your requirements</div>
   <div class="reqw">
     ${[['Diesel Engine 10 HP','Kirloskar Engine Dealers, Lucknow','11-Dec'],['MS Steel Plate, 6 mm','Jindal Steel Traders, Kanpur','02-Dec'],['Tyre 7.00-16, Nylon','Balaji Tyre House, Lucknow','18-Nov']].map(([p,c,d])=>`<button class="rrow"><span class="rtx"><b>${p}</b><span>${c}</span></span><span class="rd">${d}</span></button>`).join('')}
   </div>
-  <div class="sech">Recommended for you</div>
+${msgs?`<div class="buy-more" id="buyMore" hidden>${buyerMsgs()}  <div class="sech">Recommended for you</div>
   <div class="rgrid">
     ${REC.map(([img,n,pr,u,co,city])=>`<div class="rc">
       <div class="rc-img">${PIMG[img]}</div>
@@ -669,6 +674,27 @@ ${msgs?buyerMsgs():''}
       <button class="rc-b2 out" data-quotes="${n}" style="margin-top:auto;width:100%">Get Quotes</button>
     </div>`).join('')}
   </div>
+</div><button class="see-more" id="seeMore" aria-expanded="false" aria-controls="buyMore">See more for buying ${ic('chev',16)}</button>`:`  <div class="sech">Recommended for you</div>
+  <div class="rgrid">
+    ${REC.map(([img,n,pr,u,co,city])=>`<div class="rc">
+      <div class="rc-img">${PIMG[img]}</div>
+      <b class="rc-n">${n}</b>
+      <div class="rc-p">${pr} <span>/ ${u}</span></div>
+      <div class="rc-s">${co}</div>
+      <div class="rc-c">${ic('pin',12)}${city}</div>
+      <div class="rc-row"><button class="rc-b2 out" data-quote="${n}">Get Best Price</button><button class="rc-b2 sol" data-call="${co}">${ic('phone',13)}Call Now</button></div>
+    </div>`).join('')}
+  </div>
+  <div class="sech">Categories for your business</div>
+  <div class="rgrid">
+    ${CATS.map(([img,n,sel])=>`<div class="rc cc">
+      <div class="rc-img">${CIMG[img]}</div>
+      <b class="rc-n">${n}</b>
+      <div class="rc-s">${sel} verified sellers</div>
+      <button class="rc-b2 out" data-quotes="${n}" style="margin-top:auto;width:100%">Get Quotes</button>
+    </div>`).join('')}
+  </div>
+`}
   <div class="rate">
     <span class="rate-t">How's your experience with IndiaMART?</span>
     <div class="stars" role="radiogroup" aria-label="Rate the app">${[1,2,3,4,5].map(n=>`<button class="star" data-star="${n}" role="radio" aria-checked="false" aria-label="${n} star${n>1?'s':''}"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>`).join('')}</div>
@@ -834,6 +860,7 @@ document.addEventListener('click',e=>{
   if(e.target.id==='planCta'){toast('Checkout opens here. This prototype takes no payment.');return;}
   const cl=e.target.closest('[data-call]');if(cl){toast('Calls '+cl.dataset.call+' (prototype).');return;}
   if(e.target.id==='blwX'){const i=document.getElementById('blwIn');i.value='';i.focus();return;}
+  const sm=e.target.closest('#seeMore');if(sm){const box=document.getElementById('buyMore');const open=box.hidden;box.hidden=!open;sm.setAttribute('aria-expanded',String(open));sm.firstChild.textContent=open?'Show less ':'See more for buying ';return;}
   const rs=e.target.closest('[data-star]');if(rs){const n=+rs.dataset.star;document.querySelectorAll('.star').forEach(b=>{const on=+b.dataset.star<=n;b.classList.toggle('on',on);b.setAttribute('aria-checked',String(+b.dataset.star===n));});toast(n>=4?'Thanks! Opens Play Store to post your rating (prototype).':'Thanks. Tell us what to fix (prototype).');return;}
   const qs=e.target.closest('[data-quotes]');if(qs){toast('Collects quotes from verified '+qs.dataset.quotes+' sellers (prototype).');return;}
   const q=e.target.closest('[data-quote]');if(q){toast('Asks verified sellers for the best price on '+q.dataset.quote+' (prototype).');return;}

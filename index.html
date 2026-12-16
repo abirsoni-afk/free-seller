@@ -561,6 +561,20 @@ html,body{height:100%;background:#fff}
 .ph p{margin:0;font-size:16px;font-weight:600;color:var(--mute);text-align:center;padding:0 24px}
 
 .gs-call{flex:none;height:38px;padding:0 14px;border:0;border-radius:8px;background:var(--t1);color:#fff;font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:6px}
+
+/* help card */
+.hlp{background:linear-gradient(150deg,#ECF7F3,#F7FCFA);border:1px solid #D3ECE4;border-radius:16px;padding:14px;margin-bottom:16px}
+.hlp-top{display:flex;gap:12px;align-items:center}
+.hlp-ic{width:44px;height:44px;border-radius:22px;background:#fff;color:var(--t1);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 2px 6px rgba(14,124,102,.15)}
+.hlp-t b{display:block;font-size:15.5px;color:var(--ink)}
+.hlp-t span{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.hlp-btns{display:flex;gap:8px;margin-top:12px}
+.hlp-b{flex:1 1 0;height:42px;border-radius:8px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.hlp-b.sol{border:0;background:var(--t1);color:#fff}
+.hlp-b.out{border:1.5px solid var(--t1);background:#fff;color:var(--t1)}
+/* lite buying extras on 0-product Home: one row each */
+.buy-lite .rgrid > .rc:nth-child(n+3){display:none}
+.buy-lite .sech{display:flex;justify-content:space-between;align-items:center}
 </style>
 </head>
 <body>
@@ -570,6 +584,7 @@ html,body{height:100%;background:#fff}
 
 <script>
 const ICONS={
+ headset:'<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a3 3 0 0 1-3 2h-3"/>',
  chev:'<path d="M6 9l6 6 6-6"/>',
  mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/>',
  x:'<path d="M18 6L6 18M6 6l12 12"/>',
@@ -659,7 +674,7 @@ ${msgs?buyerMsgs():''}  <div class="sech">Your requirements</div>
   <div class="reqw">
     ${[['Diesel Engine 10 HP','Kirloskar Engine Dealers, Lucknow','11-Dec'],['MS Steel Plate, 6 mm','Jindal Steel Traders, Kanpur','02-Dec'],['Tyre 7.00-16, Nylon','Balaji Tyre House, Lucknow','18-Nov']].map(([p,c,d])=>`<button class="rrow"><span class="rtx"><b>${p}</b><span>${c}</span></span><span class="rd">${d}</span></button>`).join('')}
   </div>
-${msgs?`<div class="buy-more" id="buyMore" hidden>  <div class="sech">Recommended for you</div>
+${msgs?`<div class="buy-lite">  <div class="sech"><span>Recommended for you</span><button class="link" style="padding:0" id="vaRec">View all</button></div>
   <div class="rgrid">
     ${REC.map(([img,n,pr,u,co,city])=>`<div class="rc">
       <div class="rc-img">${PIMG[img]}</div>
@@ -670,7 +685,7 @@ ${msgs?`<div class="buy-more" id="buyMore" hidden>  <div class="sech">Recommende
       <div class="rc-row"><button class="rc-b2 out" data-quote="${n}">Get Best Price</button><button class="rc-b2 sol" data-call="${co}">${ic('phone',13)}Call Now</button></div>
     </div>`).join('')}
   </div>
-  <div class="sech">Categories for your business</div>
+  <div class="sech"><span>Categories for your business</span><button class="link" style="padding:0" id="vaCat">View all</button></div>
   <div class="rgrid">
     ${CATS.map(([img,n,sel])=>`<div class="rc cc">
       <div class="rc-img">${CIMG[img]}</div>
@@ -679,7 +694,7 @@ ${msgs?`<div class="buy-more" id="buyMore" hidden>  <div class="sech">Recommende
       <button class="rc-b2 out" data-quotes="${n}" style="margin-top:auto;width:100%">Get Quotes</button>
     </div>`).join('')}
   </div>
-</div><button class="see-more" id="seeMore" aria-expanded="false" aria-controls="buyMore">See more for buying ${ic('chev',16)}</button>`:`  <div class="sech">Recommended for you</div>
+</div>`:`  <div class="sech">Recommended for you</div>
   <div class="rgrid">
     ${REC.map(([img,n,pr,u,co,city])=>`<div class="rc">
       <div class="rc-img">${PIMG[img]}</div>
@@ -757,7 +772,10 @@ const startHome=()=>`
     </div>
   </div>
   <div class="ins-dots edu-dots" id="eduDots"><i class="on"></i><i></i><i></i><i></i></div>
-  <div class="gs-help"><span><b>Need help with listing?</b></span><button class="gs-call" data-sheet="H">${ic('phone',15)}Call now</button></div>
+  <div class="hlp">
+    <div class="hlp-top"><span class="hlp-ic">${ic('headset',22)}</span><span class="hlp-t"><b>Need help with listing?</b><span>Free expert help · Mon–Sat, 10 am–7 pm</span></span></div>
+    <div class="hlp-btns"><button class="hlp-b sol" data-sheet="H">${ic('phone',15)}Call now</button><button class="hlp-b out" id="cbReq">Get a callback</button></div>
+  </div>
   ${buySection(true)}`;
 
 const T={
@@ -867,6 +885,8 @@ document.addEventListener('click',e=>{
   const q=e.target.closest('[data-quote]');if(q){toast('Asks verified sellers for the best price on '+q.dataset.quote+' (prototype).');return;}
   if(e.target.closest('#postReq')){toast('Posts your requirement. Verified sellers send quotes (prototype).');return;}
   if(e.target.id==='shareBtn'){toast('Opens a share card for WhatsApp (prototype).');return;}
+  if(e.target.closest('#vaRec')||e.target.closest('#vaCat')){toast('Opens the full list (prototype).');return;}
+  if(e.target.closest('#cbReq')){toast('Callback requested. Our team will call you back (prototype).');return;}
   if(e.target.closest('.hs-mic')){toast('Voice search opens here (prototype).');return;}
   const mg=e.target.closest('[data-msg]');if(mg){show('E');return;}
   const sh=e.target.closest('[data-sheet]');if(sh){openSheet(sh.dataset.sheet);return;}

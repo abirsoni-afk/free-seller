@@ -556,6 +556,9 @@ html,body{height:100%;background:#fff}
 .see-more svg{transition:transform .2s}
 .see-more[aria-expanded="true"] svg{transform:rotate(180deg)}
 .buy-more[hidden]{display:none}
+
+.ph{display:flex;align-items:center;justify-content:center;background:#fff}
+.ph p{margin:0;font-size:16px;font-weight:600;color:var(--mute);text-align:center;padding:0 24px}
 </style>
 </head>
 <body>
@@ -817,11 +820,7 @@ P:()=>`${bar('Premium')}<div class="body" style="padding-bottom:96px">
   <div class="pl" data-plan="ts" id="pTS"><div class="tag" style="color:var(--mute)">Growth</div><div class="name">TrustSEAL Pro · 1 year</div><div class="price">${D.tsPrice} <small>/mo</small></div><div class="pb">${D.perTS} per buyer · ${D.tsLeads} leads a month</div><ul><li>Everything in MDC Pro</li><li>TrustSEAL stamp</li></ul><div class="pick" id="pTSbtn">Choose this</div></div>
   <p class="note">*Includes 1 daily bonus lead. GST extra. Sample figures, to be confirmed with Finance.</p>
   <div class="cta-bar" style="bottom:66px;padding-bottom:12px"><button class="btn-solid" id="planCta">Continue with MDC Pro · ₹32,000 + GST</button></div></div>${NAV('P')}`,
-E:()=>`${bar('Messages')}<div class="tabs2"><span class="on">All</span><span>Unread</span><span>Buyers</span><span>Suppliers</span></div><div class="body">
-  ${hasProducts?`<div class="sech">From buyers</div><div class="msgw">${msgRows(SELLER_MSGS)}</div>`:''}
-  <div class="sech">From suppliers</div><div class="msgw">${msgRows(BUYER_MSGS)}</div>
-  <p class="muted" style="text-align:center;margin-top:4px">Replying to enquiries is free.</p>
-</div>${NAV('E')}`
+E:()=>`${bar('Messages')}<div class="body ph"><p>Opens up BMC for free seller</p></div>${NAV('E')}`
 };
 
 const SHEETS={
@@ -867,7 +866,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#postReq')){toast('Posts your requirement. Verified sellers send quotes (prototype).');return;}
   if(e.target.id==='shareBtn'){toast('Opens a share card for WhatsApp (prototype).');return;}
   if(e.target.closest('.hs-mic')){toast('Voice search opens here (prototype).');return;}
-  const mg=e.target.closest('[data-msg]');if(mg){toast('Opens the chat with '+mg.dataset.msg+'. Replying is free.');return;}
+  const mg=e.target.closest('[data-msg]');if(mg){show('E');return;}
   const sh=e.target.closest('[data-sheet]');if(sh){openSheet(sh.dataset.sheet);return;}
   if(e.target.closest('[data-open-buyer]')){openSheet('C');return;}
   const g=e.target.closest('[data-go]');if(g){document.querySelectorAll('#phone .scrim').forEach(n=>n.remove());show(g.dataset.go);return;}

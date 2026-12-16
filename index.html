@@ -524,6 +524,22 @@ html,body{height:100%;background:#fff}
 .hs-f input::placeholder{color:#8A949A}
 .hs-f input::-webkit-search-cancel-button{display:none}
 .hs-mic{width:34px;height:34px;border:0;background:none;color:var(--t1);display:flex;align-items:center;justify-content:center;flex:none}
+
+.rc-row{margin-top:auto;display:flex;gap:6px}
+.rc-b2{height:36px;border-radius:8px;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;padding:0 6px}
+.rc-row .rc-b2{flex:1;min-width:0}
+.rc-b2.out{border:1.5px solid var(--t1);background:#fff;color:var(--t1)}
+.rc-b2.sol{border:0;background:var(--t1);color:#fff}
+.rc-b2 svg{flex:none}
+
+.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.rc{min-width:0;padding:9px}
+.rc-row{gap:5px}
+.rc-row .rc-b2{font-size:11px;padding:0 3px;letter-spacing:-.1px}
+.rc-row .rc-b2.sol{flex:0 0 auto;padding:0 8px}
+.rc-row .rc-b2 svg{width:12px;height:12px}
+
+@media (max-width:379px){.rc-row .rc-b2 svg{display:none}.rc-row .rc-b2{font-size:10.5px}.rc-row .rc-b2.sol{padding:0 7px}}
 </style>
 </head>
 <body>
@@ -630,7 +646,7 @@ ${msgs?buyerMsgs():''}
       <div class="rc-p">${pr} <span>/ ${u}</span></div>
       <div class="rc-s">${co}</div>
       <div class="rc-c">${ic('pin',12)}${city}</div>
-      <button class="rc-btn" data-quote="${n}">Get Best Price</button>
+      <div class="rc-row"><button class="rc-b2 out" data-quote="${n}">Get Best Price</button><button class="rc-b2 sol" data-call="${co}">${ic('phone',13)}Call Now</button></div>
     </div>`).join('')}
   </div>
   <div class="sech">Categories for your business</div>
@@ -639,7 +655,7 @@ ${msgs?buyerMsgs():''}
       <div class="rc-img">${CIMG[img]}</div>
       <b class="rc-n">${n}</b>
       <div class="rc-s">${sel} verified sellers</div>
-      <button class="rc-btn" data-quotes="${n}">Get Quotes</button>
+      <button class="rc-b2 out" data-quotes="${n}" style="margin-top:auto;width:100%">Get Quotes</button>
     </div>`).join('')}
   </div>
 `;

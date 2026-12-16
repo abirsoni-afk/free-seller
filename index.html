@@ -883,7 +883,7 @@ const obPage=()=>`<div class="ob-bar"><span style="display:flex">${ic('menu',24)
 <div class="body ob-body"><div class="ob-card">
   <h2>Add Your Products</h2>
   <div class="obt" id="eduTrack" role="list">
-    ${[['search','Use the common name','<b>Concrete Mixer</b>, not CM-10 Model'],['camera','A phone photo works','<b>The actual machine</b>, not your logo'],['rupee','Add a starting price','<b>₹1,85,000/unit</b>, not "on request"']].map(([i,h,t])=>`<div class="obt-s" role="listitem"><span class="obt-ic">${IC3D[i]}</span><div><b class="obt-h">${h}</b><span class="obt-x">${t}</span></div></div>`).join('')}
+    ${[['search','Use the common name','<b>Concrete Mixer</b>, not CM-10 Model'],['camera','Click a photo yourself','<b>The actual machine</b>, not your logo'],['rupee','Add a starting price','<b>₹1,85,000/unit</b>, not "on request"']].map(([i,h,t])=>`<div class="obt-s" role="listitem"><span class="obt-ic">${IC3D[i]}</span><div><b class="obt-h">${h}</b><span class="obt-x">${t}</span></div></div>`).join('')}
   </div>
   ${obCard(1,0,'','','Safety Gloves',['Leather Safety Shoes','Industrial Rack'])}
   ${obCard(2,1,OB_BOXES,'safety shoes','',null)}
@@ -899,7 +899,7 @@ const startHome=()=>`
   
   <div class="sech">Get more buyer calls · 3 quick fixes</div>
   <div class="edu" id="eduTrack" role="list">
-    ${[['t','search','Use the common name','CM-10 Model','Concrete Mixer, 10/7 CFT'],['b','camera','A phone photo works','Company logo','Photo of the actual machine'],['a','rupee','Add a starting price','Price on request','₹1,85,000 per unit']].map(([c,i,h,bad,good],x)=>`<div class="edu-s edu-${c}" role="listitem">
+    ${[['t','search','Use the common name','CM-10 Model','Concrete Mixer, 10/7 CFT'],['b','camera','Click a photo yourself','Company logo','Photo of the actual machine'],['a','rupee','Add a starting price','Price on request','₹1,85,000 per unit']].map(([c,i,h,bad,good],x)=>`<div class="edu-s edu-${c}" role="listitem">
       <div class="edu-top"><span class="edu-3d">${IC3D[i]}</span><b class="edu-h">${h}</b></div>
       <div class="edu-cmp"><span class="edu-ex bad">${ic('x',13)}${bad}</span><span class="edu-ex good">${ic('check',13)}${good}</span></div>
     </div>`).join('')}

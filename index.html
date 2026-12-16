@@ -498,6 +498,19 @@ html,body{height:100%;background:#fff}
 .og-sel{flex:0 0 46%;border:0;border-left:1.5px solid #7FA6E0;outline:0;padding:0 34px 0 12px;font:inherit;font-size:15px;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M0 0h14L7 10z' fill='%232F6FD0'/%3E%3C/svg%3E") no-repeat right 12px center;-webkit-appearance:none;appearance:none}
 .og-btn{width:100%;margin-top:16px;height:48px;border:0;border-radius:24px;background:#2E3192;color:#fff;font-size:15.5px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:0;position:relative}
 .og-btn span:last-child{position:absolute;right:22px;font-size:20px}
+
+/* recommendations grid */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.rc{background:#fff;border:1px solid #EDF1F0;border-radius:14px;box-shadow:0 2px 10px rgba(16,40,35,.07);padding:10px;display:flex;flex-direction:column}
+.rc-img{height:96px;border-radius:10px;background:#F4F6F7;display:flex;align-items:center;justify-content:center}
+.rc-img svg{width:88%;height:88%}
+.rc-n{font-size:13.5px;line-height:1.3;margin-top:8px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
+.rc-p{font-size:15px;font-weight:800;color:var(--ink);margin-top:4px;font-variant-numeric:tabular-nums}
+.rc-p span{font-size:12px;font-weight:500;color:var(--mute)}
+.rc-s{font-size:12px;color:var(--mute);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-c{display:flex;align-items:center;gap:3px;font-size:11.5px;color:var(--mute);margin-top:1px}
+.rc-btn{margin-top:auto;height:34px;border-radius:17px;border:1.5px solid #2E3192;background:#fff;color:#2E3192;font-weight:700;font-size:12.5px}
+.rc-s{margin-bottom:2px}.rc-c{margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -562,6 +575,13 @@ camera:`<svg viewBox="0 0 64 64"><defs><linearGradient id="c1" x1="0" y1="0" x2=
 rupee:`<svg viewBox="0 0 64 64"><defs><radialGradient id="r1" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF1C2"/><stop offset=".5" stop-color="#F7B93A"/><stop offset="1" stop-color="#C77A0A"/></radialGradient></defs><ellipse cx="32" cy="58" rx="20" ry="3.5" fill="rgba(0,0,0,.12)"/><circle cx="32" cy="32" r="24" fill="#B66A06"/><circle cx="32" cy="30" r="24" fill="url(#r1)"/><circle cx="32" cy="30" r="18" fill="none" stroke="#FFE6A3" stroke-width="2" opacity=".8"/><path d="M24 21h16M24 27h16M33 43l-9-9h3.5a6 6 0 0 0 0-13" fill="none" stroke="#8A4B00" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
 box:`<svg viewBox="0 0 64 64"><defs><linearGradient id="b1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE0A6"/><stop offset="1" stop-color="#E9A23B"/></linearGradient><linearGradient id="b2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9A23B"/><stop offset="1" stop-color="#B9701A"/></linearGradient></defs><ellipse cx="32" cy="59" rx="22" ry="3.5" fill="rgba(0,0,0,.2)"/><path d="M32 8l22 11-22 11-22-11z" fill="#FFEFD0"/><path d="M10 19l22 11v26L10 45z" fill="url(#b1)"/><path d="M54 19L32 30v26l22-11z" fill="url(#b2)"/><circle cx="50" cy="14" r="10" fill="#fff"/><path d="M50 9v10M45 14h10" stroke="#0E7C66" stroke-width="3.2" stroke-linecap="round"/></svg>`
 };
+const REC=[['engine','Kirloskar Diesel Engine 10 HP, Water Cooled','₹46,500','Piece','Shree Ganesh Engineering','Lucknow'],['plate','MS Steel Plate 6 mm, IS 2062','₹58','Kg','Jindal Steel Traders','Kanpur'],['tyre','Nylon Tyre 7.00-16, 12 Ply','₹9,800','Piece','Balaji Tyre House','Lucknow'],['gear','Worm Gear Box for Concrete Mixer','₹14,200','Piece','Om Sai Industries','Agra']];
+const PIMG={
+engine:`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="82" rx="42" ry="5" fill="rgba(0,0,0,.12)"/><rect x="18" y="38" width="62" height="38" rx="6" fill="#D23B2E"/><rect x="18" y="38" width="62" height="10" rx="6" fill="#F0665A"/><rect x="28" y="22" width="40" height="18" rx="3" fill="#B12E23"/><rect x="32" y="16" width="6" height="8" fill="#555"/><rect x="44" y="16" width="6" height="8" fill="#555"/><rect x="56" y="16" width="6" height="8" fill="#555"/><circle cx="92" cy="57" r="16" fill="#3B4248"/><circle cx="92" cy="57" r="9" fill="#9AA4AA"/><circle cx="92" cy="57" r="3" fill="#3B4248"/><rect x="22" y="72" width="80" height="6" rx="2" fill="#2B3135"/></svg>`,
+plate:`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="82" rx="44" ry="5" fill="rgba(0,0,0,.12)"/><path d="M14 58l46-22 48 18-46 24z" fill="#8E9AA3"/><path d="M14 58v6l48 20v-6z" fill="#6C7780"/><path d="M62 78v6l46-24v-6z" fill="#57616A"/><path d="M14 50l46-22 48 18-46 24z" fill="#B5C0C7"/><path d="M14 50v6l48 20v-6z" fill="#8E9AA3"/><path d="M62 70v6l46-24v-6z" fill="#7A858E"/><path d="M30 46l30-14 30 11" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/></svg>`,
+tyre:`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="83" rx="34" ry="5" fill="rgba(0,0,0,.14)"/><circle cx="60" cy="45" r="36" fill="#2A2E31"/><circle cx="60" cy="45" r="36" fill="none" stroke="#3E4448" stroke-width="6" stroke-dasharray="4 5"/><circle cx="60" cy="45" r="19" fill="#C7CED2"/><circle cx="60" cy="45" r="13" fill="#8A949A"/><circle cx="60" cy="45" r="4" fill="#2A2E31"/><g fill="#2A2E31"><circle cx="60" cy="35" r="2"/><circle cx="70" cy="45" r="2"/><circle cx="60" cy="55" r="2"/><circle cx="50" cy="45" r="2"/></g></svg>`,
+gear:`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="82" rx="40" ry="5" fill="rgba(0,0,0,.12)"/><rect x="26" y="28" width="56" height="48" rx="6" fill="#2F6FB0"/><rect x="26" y="28" width="56" height="12" rx="6" fill="#4F8FD0"/><circle cx="54" cy="54" r="14" fill="#245A90"/><circle cx="54" cy="54" r="6" fill="#9DBEE0"/><rect x="82" y="46" width="22" height="10" rx="3" fill="#9AA4AA"/><rect x="40" y="14" width="10" height="16" rx="2" fill="#9AA4AA"/></svg>`
+};
 const buyerMsgs=()=>`  <div class="sech">Messages</div>
   <div class="msgw">
     ${msgRows(BUYER_MSGS)}
@@ -580,6 +600,17 @@ ${msgs?buyerMsgs():''}
   <div class="sech">Your requirements</div>
   <div class="reqw">
     ${[['Diesel Engine 10 HP','Kirloskar Engine Dealers, Lucknow','11-Dec'],['MS Steel Plate, 6 mm','Jindal Steel Traders, Kanpur','02-Dec'],['Tyre 7.00-16, Nylon','Balaji Tyre House, Lucknow','18-Nov']].map(([p,c,d])=>`<button class="rrow"><span class="rtx"><b>${p}</b><span>${c}</span></span><span class="rd">${d}</span></button>`).join('')}
+  </div>
+  <div class="sech">Recommended for you</div>
+  <div class="rgrid">
+    ${REC.map(([img,n,pr,u,co,city])=>`<div class="rc">
+      <div class="rc-img">${PIMG[img]}</div>
+      <b class="rc-n">${n}</b>
+      <div class="rc-p">${pr} <span>/ ${u}</span></div>
+      <div class="rc-s">${co}</div>
+      <div class="rc-c">${ic('pin',12)}${city}</div>
+      <button class="rc-btn" data-quote="${n}">Get Best Price</button>
+    </div>`).join('')}
   </div>
 `;
 const startSteps=()=>`
@@ -737,6 +768,7 @@ document.addEventListener('click',e=>{
   if(e.target.id==='planCta'){toast('Checkout opens here. This prototype takes no payment.');return;}
   const cl=e.target.closest('[data-call]');if(cl){toast('Calls '+cl.dataset.call+' (prototype).');return;}
   if(e.target.id==='blwX'){const i=document.getElementById('blwIn');i.value='';i.focus();return;}
+  const q=e.target.closest('[data-quote]');if(q){toast('Asks verified sellers for the best price on '+q.dataset.quote+' (prototype).');return;}
   if(e.target.closest('#postReq')){toast('Posts your requirement. Verified sellers send quotes (prototype).');return;}
   if(e.target.id==='shareBtn'){toast('Opens a share card for WhatsApp (prototype).');return;}
   const mg=e.target.closest('[data-msg]');if(mg){toast('Opens the chat with '+mg.dataset.msg+'. Replying is free.');return;}

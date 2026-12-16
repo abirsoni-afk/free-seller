@@ -693,6 +693,19 @@ html,body{height:100%;background:#fff}
 .obh-t>span{color:#2B3A40;font-weight:400!important}
 .obh-p em{color:var(--mute)!important}.obh-p em b{color:#0E7C66!important;font-weight:700}
 .obh .ob-prog i{background:#D3E7E0!important}.obh .ob-prog i.on{background:#14A085!important}
+
+.ob-top{padding:12px 16px 12px!important;background:#fff}
+.obp-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.obp-row b{font-size:15px;font-weight:700;color:var(--ink)}
+.obp-c{font-size:13px;font-weight:700;color:#0E7C66}
+.obp-bar{height:6px;border-radius:3px;background:#E6ECEA;margin:8px 0 9px;overflow:hidden}
+.obp-bar i{display:block;height:100%;width:0;background:#14A085;border-radius:3px;transition:width .3s}
+.obp-note{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute)}
+.obp-note svg{flex:none;color:#0E7C66}.obp-note b{color:var(--ink);font-weight:600}
+
+.obp-note{font-size:12px;letter-spacing:-.1px}.obp-note span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+@media (max-width:389px){.obp-note span{white-space:normal}.obp-note{align-items:flex-start}.obp-note svg{margin-top:2px}}
 </style>
 </head>
 <body>
@@ -882,11 +895,11 @@ function obCard(n,saved,img,val,ph,recs){return `<div class="ob-pc${saved?' save
   ${recs?`<div class="ob-rl">RECOMMENDED PRODUCTS</div><div class="ob-chips">${recs.map(r=>`<button class="ob-chip" data-rec="${n}|${r}">+ ${r}</button>`).join('')}</div>`:''}
 </div>`;}
 const obPage=()=>`<div class="ob-bar"><span style="display:flex">${ic('menu',24)}</span><h3>Sell on IndiaMART</h3><span style="width:24px"></span></div>${demoStrip()}
-<div class="ob-top"><div class="obh">
-    <b class="obh-n">23</b>
-    <div class="obh-t"><span>buyer calls last month for Lucknow sellers with 3+ products</span>
-      <div class="obh-p"><div class="ob-prog" id="obProg"><i></i><i></i><i></i></div><em id="obSub"></em></div></div>
-  </div></div>
+<div class="ob-top">
+    <div class="obp-row"><b id="obSub"></b><span class="obp-c" id="obCnt"></span></div>
+    <div class="obp-bar"><i id="obFill"></i></div>
+    <div class="obp-note">${ic('phone',13)}<span>Lucknow sellers with 3+ products got <b>23 buyer calls</b> last month</span></div>
+  </div>
 <div class="body ob-body"><div class="ob-card">
   <h2>Add Your Products</h2>
   <div class="obt" id="eduTrack" role="list">
@@ -1012,7 +1025,7 @@ function openSheet(k){document.querySelectorAll('#phone .scrim').forEach(n=>n.re
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(window.__t);window.__t=setTimeout(()=>t.classList.remove('on'),2200);}
 function setBeat(n){beat=n;hasProducts=BEATS[n].state==='has';renderBeat();show(BEATS[n].screen);}
 document.addEventListener('change',e=>{if(e.target.id==='hsType'){const i=document.getElementById('hsIn');i.placeholder='Search '+e.target.value;i.setAttribute('aria-label','Search '+e.target.value);}});
-function obHero(){const sub=document.getElementById('obSub');if(!sub)return;const n=[...document.querySelectorAll('.ob-in')].filter(i=>i.value.trim()).length;sub.innerHTML=n>=3?'<b>All set</b>, Rakesh':n===0?'<b>Add 3 to start</b>, Rakesh':`<b>Just ${3-n} more</b>, Rakesh`;document.querySelectorAll('#obProg i').forEach((d,x)=>d.classList.toggle('on',x<n));}
+function obHero(){const sub=document.getElementById('obSub');if(!sub)return;const n=[...document.querySelectorAll('.ob-in')].filter(i=>i.value.trim()).length;sub.textContent=n>=3?'All 3 products added':`Rakesh, add ${3-n} more product${3-n>1?'s':''}`;document.getElementById('obCnt').textContent=Math.min(n,3)+'/3';document.getElementById('obFill').style.width=(Math.min(n,3)/3*100)+'%';}
 function obMark(n){const c=document.querySelector('.ob-pc[data-ob="'+n+'"]');const v=document.querySelector('[data-obin="'+n+'"]').value.trim();if(!c)return;c.classList.toggle('saved',!!v);const nb=c.querySelector('.ob-n');nb.textContent=v?'✓':n;let sv=c.querySelector('.ob-sv');if(v&&!sv){sv=document.createElement('span');sv.className='ob-sv';sv.textContent='✓ Saved';c.querySelector('.ob-ph').appendChild(sv);}if(!v&&sv)sv.remove();obHero();}
 document.addEventListener('input',e=>{const i=e.target.closest('[data-obin]');if(i)obMark(i.dataset.obin);});
 document.addEventListener('click',e=>{

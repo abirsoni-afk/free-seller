@@ -841,6 +841,12 @@ html,body{height:100%;background:#fff}
 .mdc2-buy{width:100%;height:52px;border:0;border-radius:12px;background:#0E7C66;color:#fff;font-size:16.5px;font-weight:700}
 .mdc2-ft{margin:10px 0 0;text-align:center;font-size:12px;color:var(--mute)}
 .mdc2-h{background:none;border:0;padding:0;font:inherit;color:#0E7C66;font-weight:600}
+
+.mdw{width:100%;display:flex;flex-direction:column;align-items:center}
+.mdv{display:inline-flex;background:rgba(255,255,255,.92);border-radius:18px;padding:3px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.mdv button{border:0;background:none;height:28px;padding:0 14px;border-radius:15px;font-size:12.5px;font-weight:600;color:#5B6770}
+.mdv button.on{background:#0E7C66;color:#fff}
+.mdw>.mdcp,.mdw>.mdc2{width:100%}
 </style>
 </head>
 <body>
@@ -1146,14 +1152,14 @@ E:()=>`${bar('Messages')}<div class="body ph"><p>Opens up BMC for free seller</p
 
 const SHEETS={
 H:`<div class="scrim"><div class="sheet"><button class="x" data-close aria-label="Close">×</button><div class="grab"></div><h3>We're here to help</h3><p style="font-size:14.5px;line-height:1.55;margin:4px 0 14px">Adding products, BuyLeads or plans, talk to our team in Hindi or English. No pressure to buy.</p><p class="muted" style="margin:-6px 0 12px">Mon–Sat · 10 am to 7 pm</p><a class="btn-solid" href="tel:9696969696" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">${ic('phone',18)}Call 9696969696</a><p class="muted" style="text-align:center;margin-top:8px">Opens your phone's dialer</p></div></div>`,
-C:()=>`<div class="scrim mdcp-scrim"><div class="mdc2" role="dialog" aria-label="MDC Yearly Plan"><div class="grab"></div>
+C:()=>`<div class="scrim mdcp-scrim"><div class="mdw"><div class="mdv"><button data-mdv="t" class="${window.__mdv!=='l'?'on':''}">Live</button><button data-mdv="l" class="${window.__mdv==='l'?'on':''}">Proposed</button></div>${window.__mdv==='l'?`<div class="mdc2" role="dialog" aria-label="MDC Yearly Plan"><div class="grab"></div>
 <button class="mdc2-x" data-close aria-label="Close">${ic('x',18)}</button>
 <p class="mdc2-k">Contact this buyer${window.__lsub?` · <span>${window.__lsub.split(' · ').slice(0,1).concat(window.__lsub.split(' · ').slice(2,3)).join(', ')}</span>`:''}</p>
 <div class="mdc2-p"><div class="mdc2-pr"><b>₹36</b><span>per BuyLead</span><s>₹399</s></div><div class="mdc2-pl">MDC Yearly Plan · ₹2,667/month</div></div>
 <ul class="mdc2-f">${[['74 BuyLeads every month','+1 bonus daily'],['Higher listing on IndiaMART',''],['Enquiries by email and calls',''],['Dedicated account manager',''],['Lead management system','']].map(([a,b])=>`<li><span class="mdc2-t">${ic('check',12)}</span>${a}${b?`<em>${b}</em>`:''}</li>`).join('')}</ul>
 <button class="mdc2-buy" data-go="P" data-close>Buy Now</button>
 <p class="mdc2-ft">GST extra · <button class="mdc2-h" data-call="9696969696">Need help? Call 9696969696</button></p>
-</div></div>`
+</div>`:`<div class="mdcp" role="dialog" aria-label="MDC Yearly Plan"><div class="mdcp-hd"><div class="mdcp-top"><span class="mdcp-ic">${ic('users',20)}</span><p>Now get BuyLead at <s>₹399</s> <b>₹36</b> with our premium plan and maximise benefits</p><button class="mdcp-x" data-close aria-label="Close">${ic('x',22)}</button></div><div class="mdcp-pl">MDC Yearly Plan</div><div class="mdcp-pr">₹36 per BuyLead</div><div class="mdcp-pm">Price per Month ₹2,667</div></div><div class="mdcp-bd"><div class="mdcp-tr mdcp-th"><span>Key Features</span><span>MDC Yearly Plan</span></div><div class="mdcp-tr"><span>BuyLeads per Month</span><span><b>74*</b></span></div><div class="mdcp-tr"><span>Higher Listing on IndiaMART</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0E7C66" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><div class="mdcp-tr"><span>Business Enquiries by email &amp; calls</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0E7C66" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><div class="mdcp-tr"><span>Dedicated Account Manager</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0E7C66" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><div class="mdcp-tr"><span>Lead Management System</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0E7C66" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><button class="mdcp-buy" data-go="P" data-close>Buy Now</button><p class="mdcp-ft">GST will be charged extra · *Includes 1 Daily Bonus BuyLead</p><button class="mdcp-help" data-call="9696969696">${ic('phone',18)}Need help? Call 9696969696</button></div></div>`}</div></div>`
 };
 
 const BEATS={
@@ -1201,6 +1207,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#cbReq')){toast('Callback requested. Our team will call you back (prototype).');return;}
   if(e.target.closest('.hs-mic')){toast('Voice search opens here (prototype).');return;}
   const rc=e.target.closest('[data-rec]');if(rc){const [n,v]=rc.dataset.rec.split('|');const i=document.querySelector('[data-obin="'+n+'"]');i.value=v;obMark(n);return;}
+  {const mv=e.target.closest('[data-mdv]');if(mv){window.__mdv=mv.dataset.mdv;openSheet('C');return;}}
   if(e.target.closest('[data-obphoto]')){toast('Opens camera or gallery');return;}
   if(e.target.closest('#obGo')){if(document.querySelectorAll('.ob-pc.saved').length>=3){hasProducts=true;toast('3 products saved. Welcome to your seller dashboard.');show('B');}else{const f=document.querySelector('.ob-pc:not(.saved) .ob-in');if(f){f.focus();f.scrollIntoView({block:'center',behavior:'smooth'});}toast('Add a product name to continue.');}return;}
   const mg=e.target.closest('[data-msg]');if(mg){show('E');return;}

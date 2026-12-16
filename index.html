@@ -668,6 +668,24 @@ html,body{height:100%;background:#fff}
 .ob-chip{height:32px;font-size:12.5px;border-width:1px;padding:0 11px}
 .ob-go{height:48px;font-size:15px;font-weight:600}
 .ob-help{font-size:13px;height:38px}
+
+.ob-top{padding:10px 14px!important}
+.obh{display:flex;align-items:center;gap:12px;border-radius:14px;padding:12px 14px;color:#fff;background:radial-gradient(120% 140% at 85% 20%,#1BB394 0%,#0C7A62 38%,#06463A 100%);box-shadow:0 6px 16px rgba(6,70,58,.22)}
+.obh-n{font-size:40px;font-weight:900;letter-spacing:-1.5px;line-height:.9;font-variant-numeric:tabular-nums}
+.obh-t{flex:1;min-width:0}
+.obh-t>span{display:block;font-size:13.5px;line-height:1.3;font-weight:500}
+.obh-p{display:flex;align-items:center;gap:10px;margin-top:8px}
+.obh-p .ob-prog{flex:0 0 84px;gap:4px}.obh-p .ob-prog i{height:4px}
+.obh-p em{font-style:normal;font-size:12px;color:#CFEDE5;white-space:nowrap}.obh-p em b{color:#fff}
+.obt{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px 12px;padding:0 14px 2px;scrollbar-width:none}
+.obt::-webkit-scrollbar{display:none}
+.obt-s{flex:0 0 82%;scroll-snap-align:start;display:flex;align-items:center;gap:10px;background:#F2F8F6;border:1px solid #E1EEEA;border-radius:12px;padding:9px 11px}
+.obt-ic{flex:none;width:34px;height:34px;display:flex}.obt-ic svg{width:34px;height:34px}
+.obt-h{display:block;font-size:13.5px;color:var(--ink)}
+.obt-x{display:block;font-size:12px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.obt-x b{color:#0E7C66;font-weight:600}
+
+.obt{margin:0 0 12px!important;padding:0 0 2px!important}.obt-s{flex-basis:86%}
 </style>
 </head>
 <body>
@@ -857,22 +875,16 @@ function obCard(n,saved,img,val,ph,recs){return `<div class="ob-pc${saved?' save
   ${recs?`<div class="ob-rl">RECOMMENDED PRODUCTS</div><div class="ob-chips">${recs.map(r=>`<button class="ob-chip" data-rec="${n}|${r}">+ ${r}</button>`).join('')}</div>`:''}
 </div>`;}
 const obPage=()=>`<div class="ob-bar"><span style="display:flex">${ic('menu',24)}</span><h3>Sell on IndiaMART</h3><span style="width:24px"></span></div>${demoStrip()}
-<div class="ob-top"><div class="pro cityp ob-hero">
-    <div class="cp-row"><b class="pro-n">23</b><span class="cp-l">buyer calls for sellers in Lucknow last month</span></div>
-    <div class="cp-s" id="obSub"></div>
-    <div class="ob-prog" id="obProg"><i></i><i></i><i></i></div>
+<div class="ob-top"><div class="obh">
+    <b class="obh-n">23</b>
+    <div class="obh-t"><span>buyer calls last month for Lucknow sellers with 3+ products</span>
+      <div class="obh-p"><div class="ob-prog" id="obProg"><i></i><i></i><i></i></div><em id="obSub"></em></div></div>
   </div></div>
 <div class="body ob-body"><div class="ob-card">
   <h2>Add Your Products</h2>
-  <div class="ob-warn"><span class="ob-wi">⚠️</span><p><b>Adding <u>3 Product Names</u> is mandatory.</b> Photos are optional but will help increasing enquiries.</p></div>
-  <div class="ob-tl">Get more buyer calls · 3 quick fixes</div>
-  <div class="edu ob-edu" id="eduTrack" role="list">
-    ${[['t','search','Use the common name','CM-10 Model','Concrete Mixer, 10/7 CFT'],['b','camera','A phone photo works','Company logo','Photo of the actual machine'],['a','rupee','Add a starting price','Price on request','₹1,85,000 per unit']].map(([c,i,h,bad,good])=>`<div class="edu-s edu-${c}" role="listitem">
-      <div class="edu-top"><span class="edu-3d">${IC3D[i]}</span><b class="edu-h">${h}</b></div>
-      <div class="edu-cmp"><span class="edu-ex bad">${ic('x',13)}${bad}</span><span class="edu-ex good">${ic('check',13)}${good}</span></div>
-    </div>`).join('')}
+  <div class="obt" id="eduTrack" role="list">
+    ${[['search','Use the common name','<b>Concrete Mixer</b>, not CM-10 Model'],['camera','A phone photo works','<b>The actual machine</b>, not your logo'],['rupee','Add a starting price','<b>₹1,85,000/unit</b>, not "on request"']].map(([i,h,t])=>`<div class="obt-s" role="listitem"><span class="obt-ic">${IC3D[i]}</span><div><b class="obt-h">${h}</b><span class="obt-x">${t}</span></div></div>`).join('')}
   </div>
-  <div class="ins-dots edu-dots" id="eduDots"><i class="on"></i><i></i><i></i></div>
   ${obCard(1,0,'','','Safety Gloves',['Leather Safety Shoes','Industrial Rack'])}
   ${obCard(2,1,OB_BOXES,'safety shoes','',null)}
   ${obCard(3,1,OB_RACK,'storage rack','',null)}
@@ -993,7 +1005,7 @@ function openSheet(k){document.querySelectorAll('#phone .scrim').forEach(n=>n.re
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(window.__t);window.__t=setTimeout(()=>t.classList.remove('on'),2200);}
 function setBeat(n){beat=n;hasProducts=BEATS[n].state==='has';renderBeat();show(BEATS[n].screen);}
 document.addEventListener('change',e=>{if(e.target.id==='hsType'){const i=document.getElementById('hsIn');i.placeholder='Search '+e.target.value;i.setAttribute('aria-label','Search '+e.target.value);}});
-function obHero(){const sub=document.getElementById('obSub');if(!sub)return;const n=[...document.querySelectorAll('.ob-in')].filter(i=>i.value.trim()).length;sub.innerHTML=n>=3?'You have 3. <b>Save &amp; Continue to start getting them.</b>':`That's for sellers with 3+ products. <b>You have ${n}.</b>`;document.querySelectorAll('#obProg i').forEach((d,x)=>d.classList.toggle('on',x<n));}
+function obHero(){const sub=document.getElementById('obSub');if(!sub)return;const n=[...document.querySelectorAll('.ob-in')].filter(i=>i.value.trim()).length;sub.innerHTML=n>=3?'<b>3 of 3 added</b> · you\'re set':`<b>${n} of 3 added</b> · photos optional`;document.querySelectorAll('#obProg i').forEach((d,x)=>d.classList.toggle('on',x<n));}
 function obMark(n){const c=document.querySelector('.ob-pc[data-ob="'+n+'"]');const v=document.querySelector('[data-obin="'+n+'"]').value.trim();if(!c)return;c.classList.toggle('saved',!!v);const nb=c.querySelector('.ob-n');nb.textContent=v?'✓':n;let sv=c.querySelector('.ob-sv');if(v&&!sv){sv=document.createElement('span');sv.className='ob-sv';sv.textContent='✓ Saved';c.querySelector('.ob-ph').appendChild(sv);}if(!v&&sv)sv.remove();obHero();}
 document.addEventListener('input',e=>{const i=e.target.closest('[data-obin]');if(i)obMark(i.dataset.obin);});
 document.addEventListener('click',e=>{

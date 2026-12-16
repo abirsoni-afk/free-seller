@@ -510,7 +510,9 @@ html,body{height:100%;background:#fff}
 .rc-s{font-size:12px;color:var(--mute);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rc-c{display:flex;align-items:center;gap:3px;font-size:11.5px;color:var(--mute);margin-top:1px}
 .rc-btn{margin-top:auto;height:34px;border-radius:17px;border:1.5px solid #2E3192;background:#fff;color:#2E3192;font-weight:700;font-size:12.5px}
-.rc-s{margin-bottom:2px}.rc-c{margin-bottom:10px}
+.rc-s{margin-bottom:2px}
+.cc .rc-s{margin-bottom:10px}
+.cc .rc-n{min-height:0}.rc-c{margin-bottom:10px}
 
 /* header search */
 .hsr{flex:none;background:var(--t2);padding:0 12px 12px}
@@ -594,6 +596,13 @@ plate:`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="82" rx="44" ry="5" fill="r
 tyre:`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="83" rx="34" ry="5" fill="rgba(0,0,0,.14)"/><circle cx="60" cy="45" r="36" fill="#2A2E31"/><circle cx="60" cy="45" r="36" fill="none" stroke="#3E4448" stroke-width="6" stroke-dasharray="4 5"/><circle cx="60" cy="45" r="19" fill="#C7CED2"/><circle cx="60" cy="45" r="13" fill="#8A949A"/><circle cx="60" cy="45" r="4" fill="#2A2E31"/><g fill="#2A2E31"><circle cx="60" cy="35" r="2"/><circle cx="70" cy="45" r="2"/><circle cx="60" cy="55" r="2"/><circle cx="50" cy="45" r="2"/></g></svg>`,
 gear:`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="82" rx="40" ry="5" fill="rgba(0,0,0,.12)"/><rect x="26" y="28" width="56" height="48" rx="6" fill="#2F6FB0"/><rect x="26" y="28" width="56" height="12" rx="6" fill="#4F8FD0"/><circle cx="54" cy="54" r="14" fill="#245A90"/><circle cx="54" cy="54" r="6" fill="#9DBEE0"/><rect x="82" y="46" width="22" height="10" rx="3" fill="#9AA4AA"/><rect x="40" y="14" width="10" height="16" rx="2" fill="#9AA4AA"/></svg>`
 };
+const CATS=[['gen','Diesel Generators','2,400+'],['weld','Welding Machines','1,800+'],['pipe','MS Pipes & Tubes','3,100+'],['tools','Construction Tools','1,500+']];
+const CIMG={
+gen:`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="82" rx="44" ry="5" fill="rgba(0,0,0,.12)"/><rect x="16" y="26" width="88" height="50" rx="6" fill="#F2B233"/><rect x="16" y="26" width="88" height="12" rx="6" fill="#F8CC68"/><rect x="26" y="46" width="36" height="20" rx="3" fill="#2B3135"/><g fill="#8A949A"><rect x="30" y="50" width="28" height="2"/><rect x="30" y="55" width="28" height="2"/><rect x="30" y="60" width="28" height="2"/></g><circle cx="82" cy="56" r="10" fill="#2B3135"/><circle cx="82" cy="56" r="4" fill="#C7CED2"/><rect x="20" y="74" width="80" height="5" rx="2" fill="#2B3135"/></svg>`,
+weld:`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="82" rx="38" ry="5" fill="rgba(0,0,0,.12)"/><rect x="26" y="30" width="58" height="46" rx="5" fill="#1F6FBF"/><rect x="26" y="30" width="58" height="10" rx="5" fill="#3F8FDF"/><circle cx="44" cy="58" r="8" fill="#fff"/><path d="M44 58l4-4" stroke="#1F6FBF" stroke-width="2"/><rect x="58" y="50" width="18" height="6" rx="2" fill="#FFD36B"/><rect x="58" y="60" width="18" height="6" rx="2" fill="#D23B2E"/><path d="M84 46c14 0 14 18 22 22" stroke="#2B3135" stroke-width="3" fill="none"/><rect x="100" y="64" width="12" height="6" rx="2" transform="rotate(30 106 67)" fill="#9AA4AA"/></svg>`,
+pipe:`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="82" rx="44" ry="5" fill="rgba(0,0,0,.12)"/><g><rect x="18" y="58" width="80" height="14" rx="7" fill="#8E9AA3"/><ellipse cx="98" cy="65" rx="5" ry="7" fill="#5F6A73"/><ellipse cx="98" cy="65" rx="2.5" ry="4" fill="#2B3135"/><rect x="24" y="42" width="80" height="14" rx="7" fill="#A7B2B9"/><ellipse cx="104" cy="49" rx="5" ry="7" fill="#6C7780"/><ellipse cx="104" cy="49" rx="2.5" ry="4" fill="#2B3135"/><rect x="30" y="26" width="76" height="14" rx="7" fill="#BFC8CE"/><ellipse cx="106" cy="33" rx="5" ry="7" fill="#7A858E"/><ellipse cx="106" cy="33" rx="2.5" ry="4" fill="#2B3135"/></g></svg>`,
+tools:`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="82" rx="40" ry="5" fill="rgba(0,0,0,.12)"/><rect x="30" y="18" width="8" height="54" rx="3" transform="rotate(-30 34 45)" fill="#A0652E"/><rect x="18" y="14" width="30" height="12" rx="3" transform="rotate(-30 33 20)" fill="#5F6A73"/><rect x="70" y="20" width="8" height="54" rx="3" transform="rotate(25 74 47)" fill="#E07B2C"/><path d="M78 14l12 4-6 12-10-4z" fill="#8E9AA3"/><rect x="46" y="58" width="34" height="14" rx="4" fill="#F2B233"/><rect x="46" y="58" width="34" height="5" rx="2" fill="#F8CC68"/></svg>`
+};
 const buyerMsgs=()=>`  <div class="sech">Messages</div>
   <div class="msgw">
     ${msgRows(BUYER_MSGS)}
@@ -622,6 +631,15 @@ ${msgs?buyerMsgs():''}
       <div class="rc-s">${co}</div>
       <div class="rc-c">${ic('pin',12)}${city}</div>
       <button class="rc-btn" data-quote="${n}">Get Best Price</button>
+    </div>`).join('')}
+  </div>
+  <div class="sech">Categories for your business</div>
+  <div class="rgrid">
+    ${CATS.map(([img,n,sel])=>`<div class="rc cc">
+      <div class="rc-img">${CIMG[img]}</div>
+      <b class="rc-n">${n}</b>
+      <div class="rc-s">${sel} verified sellers</div>
+      <button class="rc-btn" data-quotes="${n}">Get Quotes</button>
     </div>`).join('')}
   </div>
 `;
@@ -785,6 +803,7 @@ document.addEventListener('click',e=>{
   if(e.target.id==='planCta'){toast('Checkout opens here. This prototype takes no payment.');return;}
   const cl=e.target.closest('[data-call]');if(cl){toast('Calls '+cl.dataset.call+' (prototype).');return;}
   if(e.target.id==='blwX'){const i=document.getElementById('blwIn');i.value='';i.focus();return;}
+  const qs=e.target.closest('[data-quotes]');if(qs){toast('Collects quotes from verified '+qs.dataset.quotes+' sellers (prototype).');return;}
   const q=e.target.closest('[data-quote]');if(q){toast('Asks verified sellers for the best price on '+q.dataset.quote+' (prototype).');return;}
   if(e.target.closest('#postReq')){toast('Posts your requirement. Verified sellers send quotes (prototype).');return;}
   if(e.target.id==='shareBtn'){toast('Opens a share card for WhatsApp (prototype).');return;}

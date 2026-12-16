@@ -630,6 +630,21 @@ html,body{height:100%;background:#fff}
 .ob-chips{flex-wrap:nowrap;gap:6px}.ob-chip{padding:0 11px;font-size:13px;white-space:nowrap}
 
 @media (max-width:379px){.ob-chips{flex-wrap:wrap}}
+
+.ob-top{flex:none;background:#fff;padding:12px 14px 14px;border-bottom:1px solid #E3E8EB}
+.ob-hero{margin:0!important}
+.ob-hero .cp-s{margin-bottom:12px}
+.ob-prog{display:flex;gap:6px}
+.ob-prog i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.28);transition:background .25s}
+.ob-prog i.on{background:#fff}
+.ob-tl{font-size:13px;font-weight:700;color:#5B6770;margin:2px 0 8px}
+.ob-edu{margin:0 -16px;padding:0 16px 4px!important}
+.ob-edu .edu-s{flex-basis:248px!important;min-height:0!important}
+.ob-card .edu-dots{margin:6px 0 14px}
+.ob-help{position:absolute;right:14px;bottom:18px;z-index:5;height:40px;padding:0 15px;border-radius:20px;border:1px solid rgba(14,124,102,.25);background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#0E7C66;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;gap:7px;box-shadow:0 6px 18px rgba(16,40,34,.14)}
+.ob-body{padding-bottom:76px!important}
+
+.ob-card .edu-dots{margin:4px 0 12px!important;padding:0!important}.ob-edu{padding-bottom:8px!important;overflow-y:visible}
 </style>
 </head>
 <body>
@@ -819,16 +834,27 @@ function obCard(n,saved,img,val,ph,recs){return `<div class="ob-pc${saved?' save
   ${recs?`<div class="ob-rl">RECOMMENDED PRODUCTS</div><div class="ob-chips">${recs.map(r=>`<button class="ob-chip" data-rec="${n}|${r}">+ ${r}</button>`).join('')}</div>`:''}
 </div>`;}
 const obPage=()=>`<div class="ob-bar"><span style="display:flex">${ic('menu',24)}</span><h3>Sell on IndiaMART</h3><span style="width:24px"></span></div>${demoStrip()}
-<div class="ob-step"><div class="ob-st-top"><span>SELLER REGISTRATION</span><span class="ob-st-r">Step 2 of 2</span></div>
-  <div class="ob-st"><div class="ob-node done"><span>✓</span><em>BUSINESS</em></div><i class="ob-ln done"></i><div class="ob-node cur"><span>2</span><em>PRODUCTS</em></div><i class="ob-ln"></i><div class="ob-node"><span>3</span><em>DONE</em></div></div></div>
+<div class="ob-top"><div class="pro cityp ob-hero">
+    <div class="cp-row"><b class="pro-n">23</b><span class="cp-l">buyer calls for sellers in Lucknow last month</span></div>
+    <div class="cp-s" id="obSub"></div>
+    <div class="ob-prog" id="obProg"><i></i><i></i><i></i></div>
+  </div></div>
 <div class="body ob-body"><div class="ob-card">
   <h2>Add Your Products</h2>
   <div class="ob-warn"><span class="ob-wi">⚠️</span><p><b>Adding <u>3 Product Names</u> is mandatory.</b> Photos are optional but will help increasing enquiries.</p></div>
+  <div class="ob-tl">Get more buyer calls · 3 quick fixes</div>
+  <div class="edu ob-edu" id="eduTrack" role="list">
+    ${[['t','search','Use the common name','CM-10 Model','Concrete Mixer, 10/7 CFT'],['b','camera','A phone photo works','Company logo','Photo of the actual machine'],['a','rupee','Add a starting price','Price on request','₹1,85,000 per unit']].map(([c,i,h,bad,good])=>`<div class="edu-s edu-${c}" role="listitem">
+      <div class="edu-top"><span class="edu-3d">${IC3D[i]}</span><b class="edu-h">${h}</b></div>
+      <div class="edu-cmp"><span class="edu-ex bad">${ic('x',13)}${bad}</span><span class="edu-ex good">${ic('check',13)}${good}</span></div>
+    </div>`).join('')}
+  </div>
+  <div class="ins-dots edu-dots" id="eduDots"><i class="on"></i><i></i><i></i></div>
   ${obCard(1,0,'','','Safety Gloves',['Leather Safety Shoes','Industrial Rack'])}
   ${obCard(2,1,OB_BOXES,'safety shoes','',null)}
   ${obCard(3,1,OB_RACK,'storage rack','',null)}
   <button class="ob-go" id="obGo">Save &amp; Continue</button>
-</div></div>`;
+</div></div><button class="ob-help" data-sheet="H" aria-label="Need help with listing?">${ic('headset',16)}Need help?</button>`;
 const startHome=()=>`
   <div class="pro cityp">
     <div class="cp-row"><b class="pro-n">23</b><span class="cp-l">buyer calls for sellers in Lucknow last month</span></div>
@@ -938,13 +964,14 @@ function renderBeat(){const b=BEATS[beat];if($('cH')){$('cH').textContent=b.h;$(
 function renderWhy(){const el=$('why');if(!el)return;if(!whyOn){el.innerHTML='<h3>Why this works</h3><p class="muted" style="font-size:14px;line-height:1.55">Turn it on to see today\'s flow and the reasoning for each screen.</p>';return;}
   const w=(cur==='B'&&!hasProducts)?BEATS[4].why:SCREEN_WHY[cur];
   el.innerHTML=`<h3>${w.t}</h3><div class="blk today"><div class="lbl" style="color:#5B6770">Today</div>${w.today}</div><div class="blk r"><div class="lbl" style="color:var(--t1)">Why we propose it</div>${w.why}</div><div class="blk c"><div class="lbl" style="color:#7A3E00">Verify before launch</div>${w.chk}</div><p class="note">Sample seller and numbers. Confirmed with Finance and the data team before launch.</p>`;}
-function show(k){cur=k;$('scr').innerHTML=T[k]();document.querySelectorAll('.chip[data-go]').forEach(c=>c.setAttribute('aria-selected',String(c.dataset.go===k)));document.querySelectorAll('.st').forEach(c=>c.setAttribute('aria-selected',String((c.dataset.state==='has')===hasProducts)));if(k==='P')applyPlan();renderWhy();const et=document.getElementById('eduTrack');if(et){const ed=document.querySelectorAll('#eduDots i');et.addEventListener('scroll',()=>{const w=et.children[0].getBoundingClientRect().width+12;const n=Math.min(ed.length-1,Math.round(et.scrollLeft/w));ed.forEach((d,x)=>d.classList.toggle('on',x===n));},{passive:true});}const tr=document.getElementById('insTrack');if(tr){tr.addEventListener('scroll',()=>{const n=Math.round(tr.scrollLeft/tr.clientWidth);document.querySelectorAll('#insDots i').forEach((d,x)=>d.classList.toggle('on',x===n));},{passive:true});document.querySelectorAll('#insDots i').forEach((d,x)=>d.addEventListener('click',()=>tr.scrollTo({left:x*tr.clientWidth,behavior:'smooth'})));}}
+function show(k){cur=k;$('scr').innerHTML=T[k]();document.querySelectorAll('.chip[data-go]').forEach(c=>c.setAttribute('aria-selected',String(c.dataset.go===k)));document.querySelectorAll('.st').forEach(c=>c.setAttribute('aria-selected',String((c.dataset.state==='has')===hasProducts)));if(k==='P')applyPlan();obHero();renderWhy();const et=document.getElementById('eduTrack');if(et){const ed=document.querySelectorAll('#eduDots i');et.addEventListener('scroll',()=>{const w=et.children[0].getBoundingClientRect().width+12;const n=Math.min(ed.length-1,Math.round(et.scrollLeft/w));ed.forEach((d,x)=>d.classList.toggle('on',x===n));},{passive:true});}const tr=document.getElementById('insTrack');if(tr){tr.addEventListener('scroll',()=>{const n=Math.round(tr.scrollLeft/tr.clientWidth);document.querySelectorAll('#insDots i').forEach((d,x)=>d.classList.toggle('on',x===n));},{passive:true});document.querySelectorAll('#insDots i').forEach((d,x)=>d.addEventListener('click',()=>tr.scrollTo({left:x*tr.clientWidth,behavior:'smooth'})));}}
 function applyPlan(){const m=$('pMDC'),t=$('pTS');if(!m)return;m.classList.toggle('sel',planSel==='mdc');t.classList.toggle('sel',planSel==='ts');$('pMDCbtn').textContent=planSel==='mdc'?'Selected':'Choose this';$('pTSbtn').textContent=planSel==='ts'?'Selected':'Choose this';$('planCta').textContent=planSel==='mdc'?'Continue with MDC Pro · ₹32,000 + GST':'Continue with TrustSEAL Pro · ₹60,000 + GST';}
 function openSheet(k){document.querySelectorAll('#phone .scrim').forEach(n=>n.remove());const w=document.createElement('div');w.innerHTML=typeof SHEETS[k]==='function'?SHEETS[k]():SHEETS[k];const node=w.firstElementChild;$('phone').appendChild(node);node.addEventListener('click',e=>{if(e.target===node||e.target.closest('[data-close]'))node.remove();});}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(window.__t);window.__t=setTimeout(()=>t.classList.remove('on'),2200);}
 function setBeat(n){beat=n;hasProducts=BEATS[n].state==='has';renderBeat();show(BEATS[n].screen);}
 document.addEventListener('change',e=>{if(e.target.id==='hsType'){const i=document.getElementById('hsIn');i.placeholder='Search '+e.target.value;i.setAttribute('aria-label','Search '+e.target.value);}});
-function obMark(n){const c=document.querySelector('.ob-pc[data-ob="'+n+'"]');const v=document.querySelector('[data-obin="'+n+'"]').value.trim();if(!c)return;c.classList.toggle('saved',!!v);const nb=c.querySelector('.ob-n');nb.textContent=v?'✓':n;let sv=c.querySelector('.ob-sv');if(v&&!sv){sv=document.createElement('span');sv.className='ob-sv';sv.textContent='✓ Saved';c.querySelector('.ob-ph').appendChild(sv);}if(!v&&sv)sv.remove();}
+function obHero(){const sub=document.getElementById('obSub');if(!sub)return;const n=[...document.querySelectorAll('.ob-in')].filter(i=>i.value.trim()).length;sub.innerHTML=n>=3?'You have 3. <b>Save &amp; Continue to start getting them.</b>':`That's for sellers with 3+ products. <b>You have ${n}.</b>`;document.querySelectorAll('#obProg i').forEach((d,x)=>d.classList.toggle('on',x<n));}
+function obMark(n){const c=document.querySelector('.ob-pc[data-ob="'+n+'"]');const v=document.querySelector('[data-obin="'+n+'"]').value.trim();if(!c)return;c.classList.toggle('saved',!!v);const nb=c.querySelector('.ob-n');nb.textContent=v?'✓':n;let sv=c.querySelector('.ob-sv');if(v&&!sv){sv=document.createElement('span');sv.className='ob-sv';sv.textContent='✓ Saved';c.querySelector('.ob-ph').appendChild(sv);}if(!v&&sv)sv.remove();obHero();}
 document.addEventListener('input',e=>{const i=e.target.closest('[data-obin]');if(i)obMark(i.dataset.obin);});
 document.addEventListener('click',e=>{
   if(e.target.closest('#pushBtn')){hasProducts=true;show('B');const p=$('push');p.classList.remove('on');setTimeout(()=>p.classList.add('on'),60);clearTimeout(window.__p);window.__p=setTimeout(()=>p.classList.remove('on'),5000);return;}

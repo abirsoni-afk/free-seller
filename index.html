@@ -655,11 +655,11 @@ const buySection=(msgs)=>`
     <div class="og-row"><input type="number" inputmode="numeric" class="og-in" id="ogQty" placeholder="Enter Quantity" aria-label="Enter quantity"><select class="og-sel" aria-label="Unit"><option>Piece</option><option>Unit</option><option>Set</option><option>Kg</option><option>Tonne</option></select></div>
     <button class="og-btn" id="postReq"><span>Get Verified Sellers</span><span aria-hidden="true">→</span></button>
   </div>
-  <div class="sech">Your requirements</div>
+${msgs?buyerMsgs():''}  <div class="sech">Your requirements</div>
   <div class="reqw">
     ${[['Diesel Engine 10 HP','Kirloskar Engine Dealers, Lucknow','11-Dec'],['MS Steel Plate, 6 mm','Jindal Steel Traders, Kanpur','02-Dec'],['Tyre 7.00-16, Nylon','Balaji Tyre House, Lucknow','18-Nov']].map(([p,c,d])=>`<button class="rrow"><span class="rtx"><b>${p}</b><span>${c}</span></span><span class="rd">${d}</span></button>`).join('')}
   </div>
-${msgs?`<div class="buy-more" id="buyMore" hidden>${buyerMsgs()}  <div class="sech">Recommended for you</div>
+${msgs?`<div class="buy-more" id="buyMore" hidden>  <div class="sech">Recommended for you</div>
   <div class="rgrid">
     ${REC.map(([img,n,pr,u,co,city])=>`<div class="rc">
       <div class="rc-img">${PIMG[img]}</div>

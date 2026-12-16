@@ -807,6 +807,20 @@ html,body{height:100%;background:#fff}
 .mdcp-ft{text-align:center;font-size:11.5px;color:#7A8489;margin:12px 0 6px}
 .mdcp-help{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:none;border:0;padding:10px 0 4px;color:#B5651D;font-size:15px;font-weight:600}
 .mdcp-help svg{color:#C0392B}
+
+/* popup in brand colours */
+.mdcp-hd{background:linear-gradient(160deg,#14A085 0%,#0E7C66 60%,#0B6A57 100%)!important}
+.mdcp-ic{color:#0E7C66!important}
+.mdcp-top p,.mdcp-pl,.mdcp-pm{color:#E6F4EF!important}
+.mdcp-top s{color:#BFE3D8}
+.mdcp-pr b,.mdcp-pr{color:#fff}
+.mdcp-th{background:#E6F4EF;margin:8px -16px 0;padding:0 16px;border-bottom:0!important;color:#0E7C66!important}
+.mdcp-tr:last-of-type{border-bottom:0}
+.mdcp-tr span:last-child b{color:#0E7C66}
+.mdcp-buy{background:#0E7C66!important;box-shadow:0 6px 16px rgba(14,124,102,.25)}
+.mdcp-help{color:#0E7C66!important}.mdcp-help svg{color:#0E7C66!important}
+
+.mdcp-bd{padding-top:0!important}.mdcp-th{margin-top:0!important}
 </style>
 </head>
 <body>
@@ -1112,7 +1126,7 @@ E:()=>`${bar('Messages')}<div class="body ph"><p>Opens up BMC for free seller</p
 
 const SHEETS={
 H:`<div class="scrim"><div class="sheet"><button class="x" data-close aria-label="Close">×</button><div class="grab"></div><h3>We're here to help</h3><p style="font-size:14.5px;line-height:1.55;margin:4px 0 14px">Adding products, BuyLeads or plans, talk to our team in Hindi or English. No pressure to buy.</p><p class="muted" style="margin:-6px 0 12px">Mon–Sat · 10 am to 7 pm</p><a class="btn-solid" href="tel:9696969696" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">${ic('phone',18)}Call 9696969696</a><p class="muted" style="text-align:center;margin-top:8px">Opens your phone's dialer</p></div></div>`,
-C:()=>`<div class="scrim mdcp-scrim"><div class="mdcp" role="dialog" aria-label="MDC Yearly Plan"><div class="mdcp-hd"><div class="mdcp-top"><span class="mdcp-ic">${ic('users',20)}</span><p>Now get BuyLead at <s>₹399</s> <b>₹36</b> with our premium plan and maximise benefits</p><button class="mdcp-x" data-close aria-label="Close">${ic('x',22)}</button></div><div class="mdcp-pl">MDC Yearly Plan</div><div class="mdcp-pr">₹36 per BuyLead</div><div class="mdcp-pm">Price per Month ₹2,667</div></div><div class="mdcp-bd"><div class="mdcp-tr mdcp-th"><span>Key Features</span><span>MDC Yearly Plan</span></div><div class="mdcp-tr"><span>BuyLeads per Month</span><span><b>74*</b></span></div><div class="mdcp-tr"><span>Higher Listing on IndiaMART</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#2E7D5B" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><div class="mdcp-tr"><span>Business Enquiries by email &amp; calls</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#2E7D5B" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><div class="mdcp-tr"><span>Dedicated Account Manager</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#2E7D5B" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><div class="mdcp-tr"><span>Lead Management System</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#2E7D5B" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><button class="mdcp-buy" data-go="P" data-close>Buy Now</button><p class="mdcp-ft">GST will be charged extra · *Includes 1 Daily Bonus BuyLead</p><button class="mdcp-help" data-call="9696969696">${ic('phone',18)}Need help? Call 9696969696</button></div></div></div>`
+C:()=>`<div class="scrim mdcp-scrim"><div class="mdcp" role="dialog" aria-label="MDC Yearly Plan"><div class="mdcp-hd"><div class="mdcp-top"><span class="mdcp-ic">${ic('users',20)}</span><p>Now get BuyLead at <s>₹399</s> <b>₹36</b> with our premium plan and maximise benefits</p><button class="mdcp-x" data-close aria-label="Close">${ic('x',22)}</button></div><div class="mdcp-pl">MDC Yearly Plan</div><div class="mdcp-pr">₹36 per BuyLead</div><div class="mdcp-pm">Price per Month ₹2,667</div></div><div class="mdcp-bd"><div class="mdcp-tr mdcp-th"><span>Key Features</span><span>MDC Yearly Plan</span></div><div class="mdcp-tr"><span>BuyLeads per Month</span><span><b>74*</b></span></div><div class="mdcp-tr"><span>Higher Listing on IndiaMART</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0E7C66" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><div class="mdcp-tr"><span>Business Enquiries by email &amp; calls</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0E7C66" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><div class="mdcp-tr"><span>Dedicated Account Manager</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0E7C66" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><div class="mdcp-tr"><span>Lead Management System</span><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0E7C66" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><button class="mdcp-buy" data-go="P" data-close>Buy Now</button><p class="mdcp-ft">GST will be charged extra · *Includes 1 Daily Bonus BuyLead</p><button class="mdcp-help" data-call="9696969696">${ic('phone',18)}Need help? Call 9696969696</button></div></div></div>`
 };
 
 const BEATS={
